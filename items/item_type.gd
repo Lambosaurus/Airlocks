@@ -44,3 +44,6 @@ func build_mesh_instance():
 	
 	return item_mesh
 	
+func activate():
+	pass
+	

@@ -35,7 +35,7 @@ func join_server(ip_addr: String):
 func server_log(text: String):
 	print(text)
 	
-@rpc("call_local")
+@rpc("call_local", "any_peer")
 func _handle_server_action(self_path: NodePath, method: StringName, ...args: Array[Variant]):	
 	args = args.map(func(a): return get_node(a) if a is NodePath else a)
 	var self_node = get_node(self_path)

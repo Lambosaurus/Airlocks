@@ -29,6 +29,10 @@ properties/5/path = NodePath("BodySlots:rotation")
 properties/5/spawn = true
 properties/5/replication_mode = 1
 
+[sub_resource type="SphereMesh" id="SphereMesh_l657f"]
+radius = 0.1
+height = 0.3
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_g4sqq"]
 viewport_path = NodePath("OutlineViewport")
 
@@ -38,6 +42,118 @@ shader = ExtResource("3_esgq3")
 shader_parameter/lineWeight = 3.0
 shader_parameter/outlineColor = Color(3, 0.8, 0, 0.8)
 shader_parameter/stencilMask = SubResource("ViewportTexture_g4sqq")
+
+[sub_resource type="Animation" id="Animation_esgq3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySlots/LeftHand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.28173557, 0, 0.19999999)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySlots/LeftHand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BodySlots/RightHand:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.26496768, 0, 0.19999999)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BodySlots/RightHand:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kjkj0"]
+resource_name = "left_hand_action"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySlots/LeftHand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.28173557, 0, 0.19999999), Vector3(-0.282, 0.15, 0.2), Vector3(-0.28173557, 0, 0.19999999)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySlots/LeftHand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0), Vector3(-0.7853982, 0, 0), Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tue77"]
+resource_name = "right_hand_action"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySlots/RightHand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.26496768, 0, 0.19999999), Vector3(0.265, 0.2, 0.2), Vector3(0.26496768, 0, 0.19999999)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySlots/RightHand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0), Vector3(-0.7853982, 0, 0), Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_33vod"]
+_data = {
+&"RESET": SubResource("Animation_esgq3"),
+&"left_hand_action": SubResource("Animation_kjkj0"),
+&"right_hand_action": SubResource("Animation_tue77")
+}
 
 [node name="Player" type="CharacterBody3D" unique_id=1862728620]
 collision_layer = 2
@@ -76,8 +192,25 @@ spot_angle = 60.0
 [node name="BodySlots" type="Node3D" parent="." unique_id=126675182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24443012, -0.71460533)
 
-[node name="LeftHand" parent="BodySlots" unique_id=298422093 instance=ExtResource("3_kjkj0")]
-transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, -0.28173557, 0, 0)
+[node name="LeftHand" parent="BodySlots" unique_id=298422093 node_paths=PackedStringArray("hold_point") instance=ExtResource("3_kjkj0")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.28173557, 0, 0.19999999)
+hold_point = NodePath("Palm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BodySlots/LeftHand" unique_id=1710786986]
+mesh = SubResource("SphereMesh_l657f")
+
+[node name="Palm" type="Node3D" parent="BodySlots/LeftHand" unique_id=1118895088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, 0)
+
+[node name="RightHand" parent="BodySlots" unique_id=478047085 node_paths=PackedStringArray("hold_point") instance=ExtResource("3_kjkj0")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.26496768, 0, 0.19999999)
+hold_point = NodePath("Palm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BodySlots/RightHand" unique_id=1358936505]
+mesh = SubResource("SphereMesh_l657f")
+
+[node name="Palm" type="Node3D" parent="BodySlots/RightHand" unique_id=945945939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011958003, 0.100000024, 0)
 
 [node name="Crosshair" type="CanvasLayer" parent="." unique_id=1550884935]
 
@@ -117,3 +250,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=342086458]
+libraries/ = SubResource("AnimationLibrary_33vod")

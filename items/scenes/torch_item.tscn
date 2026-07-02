@@ -7,32 +7,14 @@
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_63j8y"]
 points = PackedVector3Array(0.17855325, 0.50714284, 0.12137405, -0.20710228, 0.4785043, -0.04996083, -0.20710228, 0.4785043, 0.049920306, 0.10709952, -0.40714282, -0.04996083, 0.09278444, 0.50714284, -0.19282776, -0.04996083, -0.40714282, 0.10709952, -0.04996083, -0.40714282, -0.10714004, -0.04996083, 0.50714284, 0.20710231, -0.12141457, 0.50714284, -0.17855322, 0.049920306, -0.40714282, 0.10709952, 0.20710231, 0.4785043, -0.04996083, -0.10714004, -0.40714282, -0.04996083, 0.09278444, 0.4785043, 0.19282779, 0.10709952, -0.40714282, 0.049920306, -0.17855322, 0.50714284, 0.12137405, -0.10714004, -0.40714282, 0.049920306, 0.049920306, -0.40714282, -0.10714004, -0.04996083, 0.4785043, -0.20710228, 0.17855325, 0.4785043, -0.12141457, 0.20710231, 0.50714284, 0.049920306, -0.12141457, 0.4785043, 0.17855325, -0.17855322, 0.4785043, -0.12141457, 0.049920306, 0.4785043, 0.20710231, 0.049920306, 0.4785043, -0.20710228, 0.12137405, 0.4785043, 0.17855325, 0.12137405, 0.4785043, -0.17855322, -0.20710228, 0.50714284, -0.04996083, -0.04996083, 0.4785043, 0.20710231, 0.20710231, 0.4785043, 0.049920306, 0.17855325, 0.50714284, -0.12141457, 0.17855325, 0.4785043, 0.12137405, -0.17855322, 0.4785043, 0.12137405)
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qdcfb"]
-properties/0/path = NodePath("Light:visible")
-properties/0/spawn = true
-properties/0/replication_mode = 2
-properties/1/path = NodePath(".:_item_type_path")
-properties/1/spawn = true
-properties/1/replication_mode = 2
-properties/2/path = NodePath(".:held")
-properties/2/spawn = true
-properties/2/replication_mode = 2
-properties/3/path = NodePath(".:activated")
-properties/3/spawn = true
-properties/3/replication_mode = 2
-properties/4/path = NodePath(".:position")
-properties/4/spawn = true
-properties/4/replication_mode = 1
-properties/5/path = NodePath(".:rotation")
-properties/5/spawn = true
-properties/5/replication_mode = 1
-
-[node name="TorchItem" type="RigidBody3D" unique_id=1981594066]
+[node name="TorchItem" type="RigidBody3D" unique_id=1981594066 node_paths=PackedStringArray("mesh", "hold_point")]
 collision_layer = 256
 collision_mask = 259
 mass = 0.5
 script = ExtResource("1_qdcfb")
 item_type = ExtResource("2_8yb67")
+mesh = NodePath("MeshInstance3D")
+hold_point = NodePath("HoldPoint")
 metadata/_custom_type_script = "uid://7yde2kyr0t8l"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=720647756]
@@ -47,11 +29,8 @@ visible = false
 shadow_enabled = true
 spot_range = 30.0
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2076602302]
-replication_config = SubResource("SceneReplicationConfig_qdcfb")
-
-[node name="HoldPosition" type="Node3D" parent="." unique_id=1342607331]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19375145, 0)
+[node name="HoldPoint" type="Node3D" parent="." unique_id=1342607331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.19375145, 0)
 
 [node name="Glow" type="OmniLight3D" parent="." unique_id=1926541022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5804956, 0)

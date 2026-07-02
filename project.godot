@@ -91,6 +91,7 @@ throw={
 [layer_names]
 
 3d_render/layer_12="Outline"
+3d_render/layer_20="Layer 20"
 3d_physics/layer_1="Terrain"
 3d_physics/layer_2="Players"
 3d_physics/layer_9="Activatables"

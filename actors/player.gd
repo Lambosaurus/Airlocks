@@ -33,6 +33,11 @@ const INPUT_MAP: Dictionary[String, Vector3] = {
 @onready var outline_viewport : SubViewport = $OutlineViewport
 @onready var outline_camera : Camera3D = $OutlineViewport/Camera3D
 
+@onready var hand_animation_map = {
+	$BodySlots/LeftHand: "left_hand_action",
+	$BodySlots/RightHand: "right_hand_action"
+}
+
 func sync_outline_viewport() -> void:
 	var viewport := get_viewport()
 
@@ -57,28 +62,15 @@ func _physics_process(_delta):
 	if is_multiplayer_authority():
 		process_movement()
 		move_and_slide()
-
-@rpc("call_local")
-func _handle_server_action(method: StringName, ...args: Array[Variant]):	
-	args = args.map(func(a): return get_node(a) if a is NodePath else a)
-	var callable = Callable(self, method)
-	callable.callv(args)
-	
-func server_action(callable: Callable, ...args: Array[Variant]):
-	args = args.map(func(a): return a.get_path() if a is Node else a)
-	_handle_server_action.rpc_id.callv([1, callable.get_method()] + args)
   
 func handle_input():
 	if Input.is_action_just_pressed("action_primary"):
 		var item := pointer.current_collider as Item
-		if item and item is Item:
-			server_action(grab, item)
-		elif $BodySlots/LeftHand.assigned:
-			$BodySlots/LeftHand.assigned.toggle_activate.rpc_id(1)
-
-	if Input.is_action_just_pressed("throw"):
-		if $BodySlots/LeftHand.assigned:
-			server_action(throw, $BodySlots/LeftHand.assigned) 
+		activate_hand($BodySlots/RightHand, item)
+		
+	if Input.is_action_just_pressed("action_secondary"):
+		var item := pointer.current_collider as Item
+		activate_hand($BodySlots/LeftHand, item)
 			
 	if Input.is_action_just_pressed("camera_toggle"):
 		if head_camera.current:
@@ -90,25 +82,38 @@ func handle_input():
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			
+func activate_hand(hand: Slot, target: Item):
+	var animation = hand_animation_map[hand]
+	if Input.is_action_pressed("throw"):
+		if hand.assigned:
+			$AnimationPlayer.play(animation)
+			return NetworkService.server_action(self, throw, hand)
+	if target and target is Item:
+		NetworkService.server_action(self, grab, hand, target)
+	elif hand.assigned:
+		hand.assigned.toggle_activate.rpc_id(1)
 
-func grab(item: Item, from: Node3D = SpawnHandler.global_spawn_space):
+func grab(hand: Slot, item: Item, from: Node3D = SpawnHandler.global_spawn_space):
 	if item.held: return
 	
-	var hand := $BodySlots/LeftHand as Slot
-	
 	if hand.is_assigned():
-		drop(hand.assigned, from)
+		drop(hand, from)
 		
 	hand.add_to_slot(item)
 	
-func drop(item: Item, to: Node3D = SpawnHandler.global_spawn_space):
-	if $BodySlots/LeftHand.assigned == item:
+func drop(hand: Slot, to: Node3D = SpawnHandler.global_spawn_space):
+	var item = hand.assigned
+	if item:
 		item.held = false
-		item = $BodySlots/LeftHand.take_from_slot()
-		return SpawnHandler.move_to_space(item, $BodySlots/LeftHand.global_position, to)
+		item = hand.take_from_slot()
+		return SpawnHandler.move_to_space(item, hand.global_position, to)
 
-func throw(item: Item):
-	item = drop(item)
+func throw(hand: Slot):
+	var item = hand.assigned
+	if not item: return
+	
+	item = drop(hand)
 	if item:
 		item.apply_impulse(throw_vector)
 	

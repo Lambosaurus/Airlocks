@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://chtgwty1frnm6"]
+
+[ext_resource type="Script" uid="uid://7yde2kyr0t8l" path="res://items/scenes/item.gd" id="1_rysge"]
+[ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="2_0cprv"]
+[ext_resource type="ArrayMesh" uid="uid://wq3hj1t3vegb" path="res://items/meshes/wrench_Cylinder.res" id="2_m5ng2"]
+
+[sub_resource type="Resource" id="Resource_cx2x6"]
+script = ExtResource("2_0cprv")
+mass = 1.0
+metadata/_custom_type_script = "uid://ct72gq2jagynw"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0cprv"]
+points = PackedVector3Array(-0.012425573, -0.25579473, -0.047194492, 0.011830152, -0.22664799, 0.08376221, 0.011830152, 0.26314294, 0.07890442, 0.011830152, 0.22434327, -0.07632558, -0.012425573, 0.28257412, 0.07404663, -0.012425573, 0.24377444, -0.07632558, -0.012425573, -0.2412527, 0.08376221, 0.011830152, -0.2945944, -0.03263678, 0.011830152, 0.3263256, 0.006131543, -0.012425573, -0.31402558, 0.01583146, -0.012425573, 0.3263256, 0.006131543, 0.011830152, -0.31402558, 0.01583146, 0.011830152, -0.25579473, -0.047194492, 0.011830152, 0.31654733, 0.04494688, -0.012425573, 0.26314294, 0.07890442, -0.012425573, -0.29942086, -0.02779466, 0.011830152, 0.24377444, -0.07632558, -0.012425573, 0.3263256, 0.025547046, 0.011830152, -0.2412527, 0.08376221, 0.011830152, -0.31402558, -0.0035370328, -0.012425573, 0.22434327, -0.07632558, 0.011830152, 0.29235238, 0.0692045, -0.012425573, 0.31654733, 0.04494688, -0.012425573, -0.31402558, -0.0035370328, -0.012425573, -0.27516323, -0.0423367, 0.011830152, 0.3263256, 0.025547046, -0.012425573, 0.29235238, 0.0692045, 0.011830152, -0.27516323, -0.0423367, -0.012425573, -0.22664799, 0.08376221, 0.011830152, -0.30913645, -0.013236949, -0.012425573, -0.2945944, -0.03263678, 0.011830152, 0.28257412, 0.07404663)
+
+[node name="Wrench" type="RigidBody3D" unique_id=1374315334 node_paths=PackedStringArray("mesh", "hold_point")]
+collision_layer = 256
+collision_mask = 259
+script = ExtResource("1_rysge")
+item_type = SubResource("Resource_cx2x6")
+mesh = NodePath("WrenchCylinder")
+hold_point = NodePath("HoldPoint")
+metadata/_custom_type_script = "uid://7yde2kyr0t8l"
+
+[node name="WrenchCylinder" type="MeshInstance3D" parent="." unique_id=1628086658]
+mesh = ExtResource("2_m5ng2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1403543379]
+shape = SubResource("ConvexPolygonShape3D_0cprv")
+
+[node name="HoldPoint" type="Node3D" parent="." unique_id=1821804947]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.125541, 0.02583909)

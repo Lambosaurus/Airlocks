@@ -8,11 +8,15 @@ var assigned: Item
 	get():
 		if not assigned: return
 		return assigned.get_path()
-@onready var hold_point := $HoldPoint
+
+@export var hold_point: Node3D
 
 # Spawn functions are responsibility of server, so must be assigned as authority
 func _enter_tree():
 	set_multiplayer_authority(1)
+	
+func _ready():
+	$EntitySpawner.spawn_path = hold_point.get_path()
 
 func add_to_slot(body: Item):
 	if not multiplayer.is_server(): return
@@ -20,7 +24,14 @@ func add_to_slot(body: Item):
 	
 	body.mesh.set_layer_mask_value(12, false)
 	assigned = SpawnHandler.move_to_space(body, hold_point.global_position, hold_point)
-	assigned.rotation = Vector3.ZERO
+	var hold_position = Vector3.ZERO
+	var hold_rotation = Vector3.ZERO
+	if body.hold_point:
+		hold_position = -body.hold_point.position
+		hold_rotation = body.hold_point.rotation
+		pass
+	assigned.position = hold_position
+	assigned.rotation = hold_rotation
 	assigned.held = true
 	
 	return assigned

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b4txxrd2s8yy"]
+
+[ext_resource type="Script" uid="uid://ciyfeb5hjejei" path="res://devices/networked_display_unit.gd" id="1_aon2s"]
+[ext_resource type="PackedScene" uid="uid://donfy1edq207r" path="res://devices/display.tscn" id="2_o72ts"]
+
+[node name="NetworkedDisplayUnit" type="Node3D" unique_id=2140442901]
+script = ExtResource("1_aon2s")
+
+[node name="Display" parent="." unique_id=1330960685 instance=ExtResource("2_o72ts")]
+
+[connection signal="device_changed" from="." to="." method="_on_device_changed"]

@@ -9,6 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://dplsum5wo58x3" path="res://items/scenes/torch_item.tscn" id="6_kfbq2"]
 [ext_resource type="Resource" uid="uid://ck8xvv14t2c5u" path="res://items/resources/torch.tres" id="7_67ri8"]
 [ext_resource type="PackedScene" uid="uid://6t442mvjoahj" path="res://items/scenes/item.tscn" id="7_grrlh"]
+[ext_resource type="PackedScene" uid="uid://chtgwty1frnm6" path="res://items/scenes/wrench.tscn" id="10_0i4oc"]
+[ext_resource type="PackedScene" uid="uid://le7xhbfmbs3o" path="res://items/scenes/hand_camera.tscn" id="11_73k8k"]
+[ext_resource type="PackedScene" uid="uid://bm4vihujmysal" path="res://devices/camera_object.tscn" id="11_fwcvl"]
+[ext_resource type="Script" uid="uid://bolpnnfgxy16k" path="res://items/device_item.gd" id="12_5xyti"]
+[ext_resource type="PackedScene" uid="uid://b4txxrd2s8yy" path="res://devices/networked_display_unit.tscn" id="13_73k8k"]
+[ext_resource type="Script" uid="uid://tk8bvw33lpan" path="res://services/device_network.gd" id="13_na0o7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cppmk"]
 shader = ExtResource("2_pjrb6")
@@ -44,6 +50,10 @@ data = PackedVector3Array(0, 1, 0.5, 0.049, 1, 0.4976, 0, 0.59999996, 0.5, 0.049
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3wy1v"]
 data = PackedVector3Array(-0.88089997, 1, -0.88089997, -0.88089997, -0.66859996, 0.88089997, -0.88089997, 1, 0.88089997, -0.88089997, 1, -0.88089997, -0.88089997, -0.66859996, -0.88089997, -0.88089997, -0.66859996, 0.88089997, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 0.88089997, 1, 0.88089997, -1, 1, 1, -0.88089997, 1, 0.88089997, -0.88089997, 1, 0.88089997, -1, 1, 1, -1, 1, -1, 0.88089997, 1, 0.88089997, 1, 1, 1, -1, 1, 1, -0.88089997, 1, 0.88089997, -1, 1, -1, -0.88089997, 1, -0.88089997, 0.88089997, 1, -0.88089997, 1, 1, 1, 0.88089997, 1, 0.88089997, -0.88089997, 1, -0.88089997, -1, 1, -1, 1, 1, -1, 0.88089997, 1, -0.88089997, 1, 1, -1, 1, 1, 1, -0.88089997, 1, -0.88089997, 1, 1, -1, 0.88089997, 1, -0.88089997, 0.88089997, -0.66859996, -0.88089997, -0.88089997, -0.66859996, 0.88089997, -0.88089997, -0.66859996, -0.88089997, 0.88089997, -0.66859996, -0.88089997, 0.88089997, -0.66859996, 0.88089997, -0.88089997, -0.66859996, 0.88089997, -0.88089997, 1, 0.88089997, 0.88089997, -0.66859996, 0.88089997, 0.88089997, 1, 0.88089997, -0.88089997, 1, 0.88089997, -0.88089997, -0.66859996, 0.88089997, 0.88089997, -0.66859996, 0.88089997, 0.88089997, 1, -0.88089997, -0.88089997, -0.66859996, -0.88089997, -0.88089997, 1, -0.88089997, 0.88089997, 1, -0.88089997, 0.88089997, -0.66859996, -0.88089997, -0.88089997, -0.66859996, -0.88089997, 0.88089997, 1, 0.88089997, 0.88089997, -0.66859996, -0.88089997, 0.88089997, 1, -0.88089997, 0.88089997, 1, 0.88089997, 0.88089997, -0.66859996, 0.88089997, 0.88089997, -0.66859996, -0.88089997)
+
+[sub_resource type="Resource" id="Resource_l657f"]
+script = ExtResource("12_5xyti")
+metadata/_custom_type_script = "uid://bolpnnfgxy16k"
 
 [node name="Main" type="Node3D" unique_id=1199509407]
 script = ExtResource("1_53q0u")
@@ -115,3 +125,27 @@ target = NodePath(".")
 amount = 5
 variability = 0.2
 item_scene = ExtResource("6_kfbq2")
+
+[node name="WrenchSpawner" parent="EntitySpace" unique_id=194396535 node_paths=PackedStringArray("target") instance=ExtResource("3_3wy1v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7709801, -5.1867437)
+item_type = ExtResource("7_67ri8")
+target = NodePath(".")
+amount = 5
+variability = 0.2
+item_scene = ExtResource("10_0i4oc")
+
+[node name="HandCamera" parent="EntitySpace" unique_id=1993583139 instance=ExtResource("11_73k8k")]
+item_type = SubResource("Resource_l657f")
+
+[node name="CameraObject" parent="." unique_id=1094304707 node_paths=PackedStringArray("network") instance=ExtResource("11_fwcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 5.4)
+identifier = &"main_camera"
+network = NodePath("../CameraNetwork")
+
+[node name="CameraNetwork" type="Node" parent="." unique_id=94162834]
+script = ExtResource("13_na0o7")
+metadata/_custom_type_script = "uid://tk8bvw33lpan"
+
+[node name="NetworkedDisplayUnit" parent="." unique_id=2140442901 node_paths=PackedStringArray("network") instance=ExtResource("13_73k8k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 5.5)
+network = NodePath("../CameraNetwork")

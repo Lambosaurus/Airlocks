@@ -19,6 +19,8 @@ func _process(_delta):
 		$EntitySpace/BallSpawner.spawn_items()
 	if Input.is_key_pressed(KEY_2):
 		$EntitySpace/TorchSpawner.spawn_items()
+	if Input.is_key_pressed(KEY_3):
+		$EntitySpace/WrenchSpawner.spawn_items()
 		
 		
 		

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://donfy1edq207r"]
+
+[ext_resource type="Script" uid="uid://dpg7i1ao4c6nh" path="res://devices/display.gd" id="1_6s3tv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_l657f"]
+size = Vector2(5, 2.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4sqq"]
+resource_local_to_scene = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 8.54
+
+[node name="Display" type="Node3D" unique_id=1330960685]
+script = ExtResource("1_6s3tv")
+
+[node name="Panel" type="MeshInstance3D" parent="." unique_id=1120489086]
+transform = Transform3D(-1, 8.742278e-08, 0, 3.821371e-15, 4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_l657f")
+surface_material_override/0 = SubResource("StandardMaterial3D_g4sqq")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bm4vihujmysal"]
+
+[ext_resource type="Script" uid="uid://dvb80nrm6ndyh" path="res://devices/video_device.gd" id="2_cpuf3"]
+[ext_resource type="ArrayMesh" uid="uid://cpn64dqwljurm" path="res://devices/meshes/camera_Cylinder.res" id="2_g1p4s"]
+[ext_resource type="Script" uid="uid://cfn4dc0h3nutp" path="res://tools/pin_to.gd" id="3_g1p4s"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lx6bq"]
+points = PackedVector3Array(0.14712909, 0.099999994, 0.099999994, 0.14712909, 0.099999994, -0.097380936, -0.14812654, -0.099999994, -0.099999994, -0.1437155, 0.099999994, 0.099999994, -0.1437155, -0.097380936, 0.099999994, -0.1437155, 0.099999994, -0.097380936, 0.14712909, -0.097380936, 0.099999994, 0.14999999, -0.099654324, -0.099654324, 0.19773808, 0.050563075, -0.026067132, 0.19773808, -0.026067132, 0.050563075, 0.19773808, -0.047964387, -0.03154654, 0.19773808, -0.03154654, -0.047964387)
+
+[node name="CameraDevice" type="Node3D" unique_id=716932691 node_paths=PackedStringArray("feed")]
+script = ExtResource("2_cpuf3")
+feed = NodePath("SubViewport")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=1916424922 node_paths=PackedStringArray("target")]
+remote_path = NodePath("../SubViewport/Camera3D")
+script = ExtResource("3_g1p4s")
+target = NodePath("..")
+offset = Vector3(0, 0, -1)
+
+[node name="CameraBody" type="StaticBody3D" parent="." unique_id=1094304707]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CameraBody" unique_id=1977028646]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("2_g1p4s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraBody" unique_id=737414749]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_lx6bq")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=519038220]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=852948502]
+current = true

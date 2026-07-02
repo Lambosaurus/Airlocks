@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://le7xhbfmbs3o"]
+
+[ext_resource type="Script" uid="uid://7yde2kyr0t8l" path="res://items/scenes/item.gd" id="1_7nkv6"]
+[ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="2_k0n5c"]
+[ext_resource type="ArrayMesh" uid="uid://cpn64dqwljurm" path="res://devices/meshes/camera_Cylinder.res" id="2_lmp3j"]
+
+[sub_resource type="Resource" id="Resource_7nkv6"]
+resource_local_to_scene = true
+script = ExtResource("2_k0n5c")
+mass = 0.5
+metadata/_custom_type_script = "uid://ct72gq2jagynw"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_k0n5c"]
+points = PackedVector3Array(0.14712909, 0.099999994, 0.099999994, 0.14712909, 0.099999994, -0.097380936, -0.14812654, -0.099999994, -0.099999994, -0.1437155, 0.099999994, 0.099999994, -0.1437155, -0.097380936, 0.099999994, -0.1437155, 0.099999994, -0.097380936, 0.14712909, -0.097380936, 0.099999994, 0.14999999, -0.099654324, -0.099654324, 0.19773808, 0.050563075, -0.026067132, 0.19773808, -0.026067132, 0.050563075, 0.19773808, -0.047964387, -0.03154654, 0.19773808, -0.03154654, -0.047964387)
+
+[node name="HandCamera" type="RigidBody3D" unique_id=1993583139 node_paths=PackedStringArray("mesh", "hold_point")]
+script = ExtResource("1_7nkv6")
+item_type = SubResource("Resource_7nkv6")
+_item_type_path = "s"
+mesh = NodePath("CameraCylinder")
+hold_point = NodePath("HoldPoint")
+metadata/_custom_type_script = "uid://7yde2kyr0t8l"
+
+[node name="CameraCylinder" type="MeshInstance3D" parent="." unique_id=1006017251]
+mesh = ExtResource("2_lmp3j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=145754577]
+shape = SubResource("ConvexPolygonShape3D_k0n5c")
+
+[node name="HoldPoint" type="Node3D" parent="." unique_id=532880083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1512940439]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=778584020]
+current = true

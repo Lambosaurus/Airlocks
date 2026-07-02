@@ -8,9 +8,10 @@ properties/0/path = NodePath(".:_assigned_path")
 properties/0/spawn = true
 properties/0/replication_mode = 2
 
-[node name="Slot" type="Node3D" unique_id=298422093]
+[node name="Slot" type="Node3D" unique_id=298422093 node_paths=PackedStringArray("hold_point")]
 transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0, 0)
 script = ExtResource("1_hdrrs")
+hold_point = NodePath("HoldPoint")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1419543687]
 replication_config = SubResource("SceneReplicationConfig_hdrrs")
