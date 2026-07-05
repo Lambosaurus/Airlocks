@@ -34,7 +34,7 @@ var _item_type: ItemType # private item variable to detach resource name sync
 @export var hold_point: Node3D = self
 
 var _initialized = false
-@onready var synchronizer := MultiplayerSynchronizer.new()
+var synchronizer: MultiplayerSynchronizer
 
 func init_type():
 	if _initialized or not item_type: return
@@ -43,6 +43,20 @@ func init_type():
 	_initialized = true
 	
 func init_synchronizer():
+	# Items are transferred between spaces via duplicate() (see SpawnHandler),
+	# which copies this runtime-added synchronizer along with the node. Adopt an
+	# existing one instead of adding a second that would desync against clients
+	# (which receive a fresh scene instance with only one synchronizer).
+	for child in get_children():
+		if child is MultiplayerSynchronizer:
+			synchronizer = child
+			return
+
+	synchronizer = MultiplayerSynchronizer.new()
+	# Explicit name so server (may be a duplicate) and client (fresh instance)
+	# resolve the synchronizer at the same node path.
+	synchronizer.name = "ItemSynchronizer"
+
 	var replication_config = SceneReplicationConfig.new()
 	replication_config.add_property(^":position")
 	replication_config.add_property(^":held")
@@ -52,7 +66,7 @@ func init_synchronizer():
 	replication_config.add_property(^":rotation")
 	replication_config.add_property(^":activated")
 	#replication_config.property_set_replication_mode(^":activated", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
-	
+
 	synchronizer.replication_config = replication_config
 	add_child(synchronizer)
 	

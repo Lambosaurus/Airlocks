@@ -18,7 +18,7 @@ func join(device: Device, identifier: StringName = device.identifier if device.i
 	return identifier
 	
 func leave(identifier: StringName) -> bool:
-	var device = network_devices.get(network_devices)
+	var device = network_devices.get(identifier)
 	if not device: return false
 	
 	device._network = null

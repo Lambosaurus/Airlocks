@@ -15,13 +15,13 @@ func register_dir(dir_path: String, root_name = dir_path):
 			
 			var scene_name = "{root_name}/{scene_name}".format({"root_name": root_name, "scene_name": file})
 			registered_scenes.append(register_scene(scene_name))
-		for subdir_path in dir.get_directories():
-			registered_scenes += register_dir(subdir_path)
+		for subdir_name in dir.get_directories():
+			registered_scenes += register_dir(dir_path.path_join(subdir_name))
 	else: print("Failed to open dir: ", dir_path)
-	
+
 	return registered_scenes
 
-func register_scene(scene_path: String, _key = scene_path.get_basename()):
-	_entity_scenes[scene_path] = scene_path
-	
+func register_scene(scene_path: String, key = scene_path.get_file().get_basename()):
+	_entity_scenes[key] = scene_path
+
 	return scene_path
