@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DeviceNetwork" format=3 uid="uid://bf61svwgv80bi"]
+
+[ext_resource type="Script" uid="uid://d01hkdn0fm2py" path="res://devices/device.gd" id="1_nsksu"]
+[ext_resource type="Script" uid="uid://tk8bvw33lpan" path="res://services/device_network.gd" id="2_pvksf"]
+
+[resource]
+script = ExtResource("2_pvksf")
+metadata/_custom_type_script = "uid://tk8bvw33lpan"

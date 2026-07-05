@@ -1,12 +1,24 @@
 class_name Device
-extends Node
+extends Resource
 
-@export var identifier: StringName
-@export var network: DeviceNetwork
+@export var identifier: StringName:
+	set(value):
+		if _network: 
+			_network.leave(_identifier)
+			_identifier = _network.join(self, value)
+		else: _identifier = value
+	get(): return _identifier
 
-func _ready():
-	if identifier and network: join_network(network)
+@export var network: DeviceNetwork:
+	set(value):
+		if _network: 
+			_network.leave(_identifier)
+		_network = value
+		if _identifier and _network: _network.join(self, _identifier)
+	get(): return _network
 
-func join_network(_network: DeviceNetwork):
-	network = _network
-	network.join(self, identifier)
+func reconnect():
+	if network: network.join(self, identifier)
+			
+var _identifier: StringName
+var _network: DeviceNetwork

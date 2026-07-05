@@ -12,9 +12,16 @@
 [ext_resource type="PackedScene" uid="uid://chtgwty1frnm6" path="res://items/scenes/wrench.tscn" id="10_0i4oc"]
 [ext_resource type="PackedScene" uid="uid://le7xhbfmbs3o" path="res://items/scenes/hand_camera.tscn" id="11_73k8k"]
 [ext_resource type="PackedScene" uid="uid://bm4vihujmysal" path="res://devices/camera_object.tscn" id="11_fwcvl"]
-[ext_resource type="Script" uid="uid://bolpnnfgxy16k" path="res://items/device_item.gd" id="12_5xyti"]
+[ext_resource type="Script" uid="uid://bolpnnfgxy16k" path="res://items/device_item.gd" id="12_73k8k"]
 [ext_resource type="PackedScene" uid="uid://b4txxrd2s8yy" path="res://devices/networked_display_unit.tscn" id="13_73k8k"]
-[ext_resource type="Script" uid="uid://tk8bvw33lpan" path="res://services/device_network.gd" id="13_na0o7"]
+[ext_resource type="Resource" uid="uid://bf61svwgv80bi" path="res://devices/resources/global_network.tres" id="14_5xyti"]
+[ext_resource type="Script" uid="uid://dvb80nrm6ndyh" path="res://devices/video_device.gd" id="14_n3o0a"]
+[ext_resource type="Script" uid="uid://da22t5u7cfre" path="res://main/device_router.gd" id="16_n3o0a"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_s758e"]
+properties/0/path = NodePath("NetworkedDisplayUnit:current_device_identifier")
+properties/0/spawn = true
+properties/0/replication_mode = 2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cppmk"]
 shader = ExtResource("2_pjrb6")
@@ -51,12 +58,36 @@ data = PackedVector3Array(0, 1, 0.5, 0.049, 1, 0.4976, 0, 0.59999996, 0.5, 0.049
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3wy1v"]
 data = PackedVector3Array(-0.88089997, 1, -0.88089997, -0.88089997, -0.66859996, 0.88089997, -0.88089997, 1, 0.88089997, -0.88089997, 1, -0.88089997, -0.88089997, -0.66859996, -0.88089997, -0.88089997, -0.66859996, 0.88089997, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 0.88089997, 1, 0.88089997, -1, 1, 1, -0.88089997, 1, 0.88089997, -0.88089997, 1, 0.88089997, -1, 1, 1, -1, 1, -1, 0.88089997, 1, 0.88089997, 1, 1, 1, -1, 1, 1, -0.88089997, 1, 0.88089997, -1, 1, -1, -0.88089997, 1, -0.88089997, 0.88089997, 1, -0.88089997, 1, 1, 1, 0.88089997, 1, 0.88089997, -0.88089997, 1, -0.88089997, -1, 1, -1, 1, 1, -1, 0.88089997, 1, -0.88089997, 1, 1, -1, 1, 1, 1, -0.88089997, 1, -0.88089997, 1, 1, -1, 0.88089997, 1, -0.88089997, 0.88089997, -0.66859996, -0.88089997, -0.88089997, -0.66859996, 0.88089997, -0.88089997, -0.66859996, -0.88089997, 0.88089997, -0.66859996, -0.88089997, 0.88089997, -0.66859996, 0.88089997, -0.88089997, -0.66859996, 0.88089997, -0.88089997, 1, 0.88089997, 0.88089997, -0.66859996, 0.88089997, 0.88089997, 1, 0.88089997, -0.88089997, 1, 0.88089997, -0.88089997, -0.66859996, 0.88089997, 0.88089997, -0.66859996, 0.88089997, 0.88089997, 1, -0.88089997, -0.88089997, -0.66859996, -0.88089997, -0.88089997, 1, -0.88089997, 0.88089997, 1, -0.88089997, 0.88089997, -0.66859996, -0.88089997, -0.88089997, -0.66859996, -0.88089997, 0.88089997, 1, 0.88089997, 0.88089997, -0.66859996, -0.88089997, 0.88089997, 1, -0.88089997, 0.88089997, 1, 0.88089997, 0.88089997, -0.66859996, 0.88089997, 0.88089997, -0.66859996, -0.88089997)
 
-[sub_resource type="Resource" id="Resource_l657f"]
-script = ExtResource("12_5xyti")
+[sub_resource type="Resource" id="Resource_s758e"]
+script = ExtResource("14_n3o0a")
+identifier = &"hand_cam"
+metadata/_custom_type_script = "uid://dvb80nrm6ndyh"
+
+[sub_resource type="Resource" id="Resource_n3o0a"]
+script = ExtResource("12_73k8k")
+device = SubResource("Resource_s758e")
 metadata/_custom_type_script = "uid://bolpnnfgxy16k"
+
+[sub_resource type="Resource" id="Resource_73k8k"]
+script = ExtResource("14_n3o0a")
+identifier = &"wall_cam"
+metadata/_custom_type_script = "uid://dvb80nrm6ndyh"
 
 [node name="Main" type="Node3D" unique_id=1199509407]
 script = ExtResource("1_53q0u")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1935615361]
+replication_config = SubResource("SceneReplicationConfig_s758e")
+
+[node name="DeviceRouter" type="Node3D" parent="." unique_id=828823225]
+script = ExtResource("16_n3o0a")
+network = ExtResource("14_5xyti")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=393491608]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 64.3, 0)
+light_energy = 0.01
+shadow_enabled = true
+sky_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1889702584]
 environment = SubResource("Environment_l657f")
@@ -135,17 +166,12 @@ variability = 0.2
 item_scene = ExtResource("10_0i4oc")
 
 [node name="HandCamera" parent="EntitySpace" unique_id=1993583139 instance=ExtResource("11_73k8k")]
-item_type = SubResource("Resource_l657f")
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -2.4303172, -1)
+item_type = SubResource("Resource_n3o0a")
 
-[node name="CameraObject" parent="." unique_id=1094304707 node_paths=PackedStringArray("network") instance=ExtResource("11_fwcvl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 5.4)
-identifier = &"main_camera"
-network = NodePath("../CameraNetwork")
+[node name="CameraDevice" parent="." unique_id=716932691 instance=ExtResource("11_fwcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4999999, 5.5)
+device = SubResource("Resource_73k8k")
 
-[node name="CameraNetwork" type="Node" parent="." unique_id=94162834]
-script = ExtResource("13_na0o7")
-metadata/_custom_type_script = "uid://tk8bvw33lpan"
-
-[node name="NetworkedDisplayUnit" parent="." unique_id=2140442901 node_paths=PackedStringArray("network") instance=ExtResource("13_73k8k")]
+[node name="NetworkedDisplayUnit" parent="." unique_id=2140442901 instance=ExtResource("13_73k8k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 5.5)
-network = NodePath("../CameraNetwork")

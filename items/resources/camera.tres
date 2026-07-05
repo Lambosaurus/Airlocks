@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DeviceItem" format=3 uid="uid://dky6dep555pee"]
+
+[ext_resource type="Script" uid="uid://bolpnnfgxy16k" path="res://items/device_item.gd" id="1_2sfqs"]
+[ext_resource type="Script" uid="uid://dvb80nrm6ndyh" path="res://devices/video_device.gd" id="1_xmsw0"]
+
+[sub_resource type="Resource" id="Resource_5xyti"]
+script = ExtResource("1_xmsw0")
+identifier = &"hand_cam"
+metadata/_custom_type_script = "uid://dvb80nrm6ndyh"
+
+[resource]
+script = ExtResource("1_2sfqs")
+device = SubResource("Resource_5xyti")
+mass = 0.5
+metadata/_custom_type_script = "uid://bolpnnfgxy16k"

@@ -1,5 +1,5 @@
 class_name DeviceNetwork
-extends Node
+extends Resource
 
 @export var network_devices: Dictionary[StringName, Device] = {}
 
@@ -9,10 +9,10 @@ signal device_left(device: Device, identifier: StringName)
 func get_next_identifier():
 	return &"device_" + str(len(network_devices))
 
-func join(device: Device, identifier: StringName = get_next_identifier()) -> StringName:
+func join(device: Device, identifier: StringName = device.identifier if device.identifier else get_next_identifier()) -> StringName:
 	network_devices.set(identifier, device)
-	device.identifier = identifier
-	device.network = self
+	device._identifier = identifier
+	device._network = self
 	device_joined.emit(device, identifier)
 	
 	return identifier
@@ -21,8 +21,7 @@ func leave(identifier: StringName) -> bool:
 	var device = network_devices.get(network_devices)
 	if not device: return false
 	
-	device.identifier = null
-	device.network = null
+	device._network = null
 	device_left.emit(device, identifier)
 	return network_devices.erase(identifier)
 	

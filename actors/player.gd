@@ -1,7 +1,8 @@
 class_name Player
 extends CharacterBody3D
 
-@export var force = 1.0
+@export var speed = 10.0
+@export var jump_strength = 10
 		
 const INPUT_MAP: Dictionary[String, Vector3] = {
 	"left": Vector3.LEFT,
@@ -71,6 +72,9 @@ func handle_input():
 	if Input.is_action_just_pressed("action_secondary"):
 		var item := pointer.current_collider as Item
 		activate_hand($BodySlots/LeftHand, item)
+		
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity += Vector3.UP * jump_strength
 			
 	if Input.is_action_just_pressed("camera_toggle"):
 		if head_camera.current:
@@ -127,14 +131,15 @@ func get_motion_input():
 			
 	
 func process_movement():
-	var movement_direction = get_motion_input()
-	if movement_direction != Vector3.ZERO:
-		velocity += movement_direction * force
+	if is_on_floor():
+		var movement_direction = get_motion_input()
+		if movement_direction != Vector3.ZERO:
+			velocity.x = movement_direction.x * speed
+			velocity.z = movement_direction.z * speed
+		else:
+			velocity.x = move_toward(velocity.x, 0, 3)
+			velocity.z = move_toward(velocity.z, 0, 3)
 	else:
-		velocity.x = move_toward(velocity.x, 0, force)
-		velocity.z = move_toward(velocity.z, 0, force)
-		
-	if not is_on_floor():
 		velocity += Vector3.DOWN * gravity
 	
 func handle_light_toggle():

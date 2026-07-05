@@ -2,11 +2,11 @@ class_name Slot
 extends Node3D
 
 var assigned: Item
-@export_node_path("Item") var _assigned_path: Variant:
+@export_node_path("Item") var _assigned_path: NodePath:
 	set(value):
 		assigned = get_node(value) if value else null
 	get():
-		if not assigned: return
+		if not assigned: return NodePath()
 		return assigned.get_path()
 
 @export var hold_point: Node3D

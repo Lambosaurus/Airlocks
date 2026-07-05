@@ -6,12 +6,13 @@ signal item_activated(state: bool)
 @export_category("Configuration")
 @export var item_type: ItemType: # Property getter/setter
 	set(value):
-		_item_type_path = value.resource_path
+		if value: _item_type_path = value.resource_path
 	get():
 		return _item_type
 @export var _item_type_path: String: # Store resource path for synchronizer
 	set(value):
 		_item_type_path = value
+		if not value: return
 		_item_type = load(value)
 	
 var _item_type: ItemType # private item variable to detach resource name sync
