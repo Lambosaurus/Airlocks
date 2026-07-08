@@ -9,6 +9,14 @@ signal device_left(device: Device, identifier: StringName)
 func get_next_identifier():
 	return &"device_" + str(len(network_devices))
 
+var _next_generated_id: int = 0
+
+# Monotonic, stable across leave/rejoin. Server-only caller.
+func generate_identifier() -> StringName:
+	var id := &"device_" + str(_next_generated_id)
+	_next_generated_id += 1
+	return id
+
 func join(device: Device, identifier: StringName = device.identifier if device.identifier else get_next_identifier()) -> StringName:
 	network_devices.set(identifier, device)
 	device._identifier = identifier
