@@ -6,10 +6,12 @@
 [ext_resource type="Script" uid="uid://bolpnnfgxy16k" path="res://items/device_item.gd" id="3_s4cxh"]
 
 [sub_resource type="Resource" id="Resource_75xne"]
+resource_local_to_scene = true
 script = ExtResource("2_k0n5c")
 metadata/_custom_type_script = "uid://dvb80nrm6ndyh"
 
 [sub_resource type="Resource" id="Resource_hi2yc"]
+resource_local_to_scene = true
 script = ExtResource("3_s4cxh")
 device = SubResource("Resource_75xne")
 metadata/_custom_type_script = "uid://bolpnnfgxy16k"
