@@ -17,10 +17,9 @@ func _ready():
 @onready var display_unit := $NetworkedDisplayUnit as NetworkedDisplayUnit
 	
 func _configure_test_devices():
+	# Devices self-join the shared network on spawn; just wire the display up.
 	display_unit.connect_to_network(router.network)
-	router.add_device($EntitySpace/HandCamera.item_type.device)
-	router.add_device($CameraDevice.device)
-	display_unit.current_device_identifier = 'hand_cam'
+	display_unit.current_device_identifier = &"wall_cam"
 	
 func _toggle_test_display():
 	if display_unit.current_device_identifier == 'hand_cam':
