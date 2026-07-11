@@ -7,3 +7,6 @@
 
 # GodotSteam runtime temp copies of the native library
 ~libgodotsteam*
+
+# Planning docs live outside the repo (see ../airlocks-planning)
+/docs/
