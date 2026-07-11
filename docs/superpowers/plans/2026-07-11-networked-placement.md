@@ -428,7 +428,7 @@ func _on_peer(id):
 	var pid = NetworkPlacement.spawn("res://thing.tscn", NetworkPlacement.make_world_ref())
 	print("SERVER spawned ", pid)
 	await get_tree().create_timer(1.0).timeout
-	NetworkPlacement.reparent(pid, NetworkPlacement.make_world_ref(^"Slot"))
+	NetworkPlacement.reparent_to(pid, NetworkPlacement.make_world_ref(^"Slot"))
 	print("SERVER reparented ", pid, " under Slot")
 func _process(delta):
 	log_accum += delta
@@ -588,7 +588,7 @@ func add_to_slot(body: Item):
 	if assigned: return
 	var id := _placement_id(body)
 	var hand_ref := NetworkPlacement.make_world_ref(NetworkPlacement.world_root.get_path_to(hold_point))
-	NetworkPlacement.reparent(id, hand_ref)
+	NetworkPlacement.reparent_to(id, hand_ref)
 	body.mesh.set_layer_mask_value(12, false)
 	body.position = Vector3.ZERO
 	body.rotation = Vector3.ZERO
@@ -600,7 +600,7 @@ func take_from_slot():
 	if not multiplayer.is_server(): return
 	if not assigned: return
 	var id := NetworkPlacement.id_of(assigned)
-	NetworkPlacement.reparent(id, NetworkPlacement.make_world_ref())
+	NetworkPlacement.reparent_to(id, NetworkPlacement.make_world_ref())
 	assigned.held = false
 	var removed = assigned
 	assigned = null

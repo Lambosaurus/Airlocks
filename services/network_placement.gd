@@ -66,3 +66,101 @@ func _apply_despawn(id: StringName) -> void:
 	if is_instance_valid(e["node"]):
 		e["node"].queue_free()
 	_entries.erase(id)
+
+func _ready() -> void:
+	if multiplayer:
+		multiplayer.peer_connected.connect(_on_peer_connected)
+
+# ---- server API (server only) ----
+
+func spawn(scene_path: String, parent_ref: Dictionary) -> StringName:
+	var id := _generate_id()
+	var source := { "kind": "spawn", "scene_path": scene_path }
+	_apply_spawn(id, source, parent_ref)
+	_remote_spawn.rpc(id, source, parent_ref)
+	return id
+
+func adopt(node: Node, parent_ref: Dictionary) -> StringName:
+	var id := _generate_id()
+	var adopt_path := world_root.get_path_to(node)
+	var source := { "kind": "adopt", "adopt_path": adopt_path }
+	_entries[id] = { "node": node, "source": source, "parent_ref": parent_ref }
+	_apply_reparent(id, parent_ref)
+	_remote_adopt.rpc(id, adopt_path, parent_ref)
+	return id
+
+# Named reparent_to (not reparent) to avoid overriding Node.reparent(Node, bool).
+func reparent_to(id: StringName, new_parent_ref: Dictionary) -> void:
+	if not _entries.has(id): return
+	_apply_reparent(id, new_parent_ref)
+	_remote_reparent.rpc(id, new_parent_ref)
+
+func despawn(id: StringName) -> void:
+	_apply_despawn(id)
+	_remote_despawn.rpc(id)
+
+# ---- adoption apply (resolve an already-present node by path) ----
+
+func _apply_adopt(id: StringName, adopt_path: NodePath, parent_ref: Dictionary) -> void:
+	var node := world_root.get_node_or_null(adopt_path)
+	if not node: return
+	_entries[id] = { "node": node, "source": {"kind":"adopt","adopt_path":adopt_path}, "parent_ref": parent_ref }
+	_apply_reparent(id, parent_ref)
+
+# ---- RPCs (server -> peers) ----
+
+@rpc("authority", "call_remote", "reliable")
+func _remote_spawn(id: StringName, source: Dictionary, parent_ref: Dictionary) -> void:
+	_apply_spawn(id, source, parent_ref)
+
+@rpc("authority", "call_remote", "reliable")
+func _remote_adopt(id: StringName, adopt_path: NodePath, parent_ref: Dictionary) -> void:
+	_apply_adopt(id, adopt_path, parent_ref)
+
+@rpc("authority", "call_remote", "reliable")
+func _remote_reparent(id: StringName, parent_ref: Dictionary) -> void:
+	_apply_reparent(id, parent_ref)
+
+@rpc("authority", "call_remote", "reliable")
+func _remote_despawn(id: StringName) -> void:
+	_apply_despawn(id)
+
+# ---- drop-in: full snapshot to a joining peer, parent-before-child ----
+
+func _on_peer_connected(peer_id: int) -> void:
+	if not multiplayer.is_server(): return
+	_receive_snapshot.rpc_id(peer_id, _build_snapshot())
+
+func _build_snapshot() -> Array:
+	var out: Array = []
+	for id in _topological_order():
+		var e = _entries[id]
+		out.append({ "id": id, "source": e["source"], "parent_ref": e["parent_ref"] })
+	return out
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_snapshot(snapshot: Array) -> void:
+	for row in snapshot:
+		if row["source"]["kind"] == "spawn":
+			_apply_spawn(row["id"], row["source"], row["parent_ref"])
+		else:
+			_apply_adopt(row["id"], row["source"]["adopt_path"], row["parent_ref"])
+
+func _topological_order() -> Array:
+	var result: Array = []
+	var placed := {}
+	var pending: Array = _entries.keys()
+	while not pending.is_empty():
+		var progress := false
+		var still: Array = []
+		for id in pending:
+			var anchor = _entries[id]["parent_ref"]["anchor"]
+			if anchor == WORLD or placed.has(anchor):
+				result.append(id); placed[id] = true; progress = true
+			else:
+				still.append(id)
+		pending = still
+		if not progress:
+			for id in pending: result.append(id)  # orphaned; avoid infinite loop
+			break
+	return result
