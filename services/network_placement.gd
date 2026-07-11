@@ -43,6 +43,12 @@ func node_of(id: StringName) -> Node:
 	var e = _entries.get(id)
 	return e["node"] if e else null
 
+func id_of(node: Node) -> StringName:
+	for id in _entries:
+		if _entries[id]["node"] == node:
+			return id
+	return &""
+
 func _apply_spawn(id: StringName, source: Dictionary, parent_ref: Dictionary) -> void:
 	var scene := load(source["scene_path"]) as PackedScene
 	var node := scene.instantiate()

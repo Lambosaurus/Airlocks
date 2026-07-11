@@ -98,26 +98,21 @@ func activate_hand(hand: Slot, target: Item):
 	elif hand.assigned:
 		hand.assigned.toggle_activate.rpc_id(1)
 
-func grab(hand: Slot, item: Item, from: Node3D = SpawnHandler.global_spawn_space):
+func grab(hand: Slot, item: Item):
 	if item.held: return
-	
 	if hand.is_assigned():
-		drop(hand, from)
-		
+		drop(hand)
 	hand.add_to_slot(item)
-	
-func drop(hand: Slot, to: Node3D = SpawnHandler.global_spawn_space):
-	var item = hand.assigned
-	if item:
-		item.held = false
-		item = hand.take_from_slot()
-		return SpawnHandler.move_to_space(item, hand.global_position, to)
 
-func throw(hand: Slot):
+func drop(hand: Slot):
 	var item = hand.assigned
 	if not item: return
-	
-	item = drop(hand)
+	hand.take_from_slot()
+	item.global_position = hand.global_position
+	return item
+
+func throw(hand: Slot):
+	var item = drop(hand)
 	if item:
 		item.apply_impulse(throw_vector)
 	
