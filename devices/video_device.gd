@@ -1,7 +1,5 @@
 class_name VideoDevice
 extends Device
 
-var feed: SubViewport
-
-func _init():
-	if not feed: feed = SubViewport.new()
+# Feed is assigned by the owning scene (e.g. hand_camera.gd / camera_object.gd).
+var feed: DisplayFeed

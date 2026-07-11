@@ -98,26 +98,21 @@ func activate_hand(hand: Slot, target: Item):
 	elif hand.assigned:
 		hand.assigned.toggle_activate.rpc_id(1)
 
-func grab(hand: Slot, item: Item, from: Node3D = SpawnHandler.global_spawn_space):
+func grab(hand: Slot, item: Item):
 	if item.held: return
-	
 	if hand.is_assigned():
-		drop(hand, from)
-		
+		drop(hand)
 	hand.add_to_slot(item)
-	
-func drop(hand: Slot, to: Node3D = SpawnHandler.global_spawn_space):
-	var item = hand.assigned
-	if item:
-		item.held = false
-		item = hand.take_from_slot()
-		return SpawnHandler.move_to_space(item, hand.global_position, to)
 
-func throw(hand: Slot):
+func drop(hand: Slot):
 	var item = hand.assigned
 	if not item: return
-	
-	item = drop(hand)
+	hand.take_from_slot()
+	item.global_position = hand.global_position
+	return item
+
+func throw(hand: Slot):
+	var item = drop(hand)
 	if item:
 		item.apply_impulse(throw_vector)
 	
@@ -147,6 +142,13 @@ func handle_light_toggle():
 		$Head/SpotLight3D.visible = !$Head/SpotLight3D.visible
 
 func _enter_tree():
+	# Client-authoritative movement: each player owns its own node. Deliberate
+	# for now — co-op means no anti-cheat need, and local movement stays
+	# responsive (no input round-trip). The cost is a mixed-authority seam
+	# against the server-owned physics world (items, and eventually moving
+	# ships). Revisit when players need to ride moving ships: doing that well is
+	# server-authoritative players + client-side prediction (netfox), which is
+	# one combined decision, not two. See device/placement design docs.
 	set_multiplayer_authority(id)
 
 func _ready() -> void:

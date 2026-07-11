@@ -38,9 +38,11 @@ func spawn_items():
 		
 func spawn_item():
 	if not multiplayer.is_server(): return
-	
-	var item := SpawnHandler.spawn(item_scene, get_spawn_position()) as Item
+
+	var id := NodeManager.spawn(item_scene.resource_path, NodeManager.get_world_ref())
+	var item := NodeManager.node_of(id) as Item
+	item.global_position = get_spawn_position()
 	item.item_type = item_type
 	item.init_type()
-	
+
 	return item

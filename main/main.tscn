@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://ctner1u3utn0d" path="res://main/main.gd" id="1_53q0u"]
 [ext_resource type="Shader" uid="uid://c0hrf2j338nft" path="res://shaders/starfield.gdshader" id="2_pjrb6"]
 [ext_resource type="PackedScene" uid="uid://ca8l4lyp3tnb7" path="res://tools/item_spawner.tscn" id="3_3wy1v"]
-[ext_resource type="PackedScene" uid="uid://nb1wy1e4tkji" path="res://tools/entity_spawner.tscn" id="3_4dugh"]
 [ext_resource type="ArrayMesh" uid="uid://hdddytvasaq0" path="res://items/meshes/box_Cube.res" id="4_c651c"]
 [ext_resource type="Resource" uid="uid://hslggh3j1fh5" path="res://items/resources/ball.tres" id="4_kfbq2"]
 [ext_resource type="PackedScene" uid="uid://dplsum5wo58x3" path="res://items/scenes/torch_item.tscn" id="6_kfbq2"]
@@ -14,9 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bm4vihujmysal" path="res://devices/camera_object.tscn" id="11_fwcvl"]
 [ext_resource type="Script" uid="uid://bolpnnfgxy16k" path="res://items/device_item.gd" id="12_73k8k"]
 [ext_resource type="PackedScene" uid="uid://b4txxrd2s8yy" path="res://devices/networked_display_unit.tscn" id="13_73k8k"]
-[ext_resource type="Resource" uid="uid://bf61svwgv80bi" path="res://devices/resources/global_network.tres" id="14_5xyti"]
 [ext_resource type="Script" uid="uid://dvb80nrm6ndyh" path="res://devices/video_device.gd" id="14_n3o0a"]
-[ext_resource type="Script" uid="uid://da22t5u7cfre" path="res://main/device_router.gd" id="16_n3o0a"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_s758e"]
 properties/0/path = NodePath("NetworkedDisplayUnit:current_device_identifier")
@@ -58,12 +55,26 @@ data = PackedVector3Array(0, 1, 0.5, 0.049, 1, 0.4976, 0, 0.59999996, 0.5, 0.049
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3wy1v"]
 data = PackedVector3Array(-0.88089997, 1, -0.88089997, -0.88089997, -0.66859996, 0.88089997, -0.88089997, 1, 0.88089997, -0.88089997, 1, -0.88089997, -0.88089997, -0.66859996, -0.88089997, -0.88089997, -0.66859996, 0.88089997, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 0.88089997, 1, 0.88089997, -1, 1, 1, -0.88089997, 1, 0.88089997, -0.88089997, 1, 0.88089997, -1, 1, 1, -1, 1, -1, 0.88089997, 1, 0.88089997, 1, 1, 1, -1, 1, 1, -0.88089997, 1, 0.88089997, -1, 1, -1, -0.88089997, 1, -0.88089997, 0.88089997, 1, -0.88089997, 1, 1, 1, 0.88089997, 1, 0.88089997, -0.88089997, 1, -0.88089997, -1, 1, -1, 1, 1, -1, 0.88089997, 1, -0.88089997, 1, 1, -1, 1, 1, 1, -0.88089997, 1, -0.88089997, 1, 1, -1, 0.88089997, 1, -0.88089997, 0.88089997, -0.66859996, -0.88089997, -0.88089997, -0.66859996, 0.88089997, -0.88089997, -0.66859996, -0.88089997, 0.88089997, -0.66859996, -0.88089997, 0.88089997, -0.66859996, 0.88089997, -0.88089997, -0.66859996, 0.88089997, -0.88089997, 1, 0.88089997, 0.88089997, -0.66859996, 0.88089997, 0.88089997, 1, 0.88089997, -0.88089997, 1, 0.88089997, -0.88089997, -0.66859996, 0.88089997, 0.88089997, -0.66859996, 0.88089997, 0.88089997, 1, -0.88089997, -0.88089997, -0.66859996, -0.88089997, -0.88089997, 1, -0.88089997, 0.88089997, 1, -0.88089997, 0.88089997, -0.66859996, -0.88089997, -0.88089997, -0.66859996, -0.88089997, 0.88089997, 1, 0.88089997, 0.88089997, -0.66859996, -0.88089997, 0.88089997, 1, -0.88089997, 0.88089997, 1, 0.88089997, 0.88089997, -0.66859996, 0.88089997, 0.88089997, -0.66859996, -0.88089997)
 
-[sub_resource type="Resource" id="Resource_s758e"]
+[sub_resource type="Resource" id="Resource_5xyti"]
+resource_local_to_scene = true
 script = ExtResource("14_n3o0a")
-identifier = &"hand_cam"
+identifier = &"hand_cam_1"
 metadata/_custom_type_script = "uid://dvb80nrm6ndyh"
 
 [sub_resource type="Resource" id="Resource_n3o0a"]
+resource_local_to_scene = true
+script = ExtResource("12_73k8k")
+device = SubResource("Resource_5xyti")
+metadata/_custom_type_script = "uid://bolpnnfgxy16k"
+
+[sub_resource type="Resource" id="Resource_s758e"]
+resource_local_to_scene = true
+script = ExtResource("14_n3o0a")
+identifier = &"hand_cam_2"
+metadata/_custom_type_script = "uid://dvb80nrm6ndyh"
+
+[sub_resource type="Resource" id="Resource_4hmqs"]
+resource_local_to_scene = true
 script = ExtResource("12_73k8k")
 device = SubResource("Resource_s758e")
 metadata/_custom_type_script = "uid://bolpnnfgxy16k"
@@ -78,10 +89,6 @@ script = ExtResource("1_53q0u")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1935615361]
 replication_config = SubResource("SceneReplicationConfig_s758e")
-
-[node name="DeviceRouter" type="Node3D" parent="." unique_id=828823225]
-script = ExtResource("16_n3o0a")
-network = ExtResource("14_5xyti")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=393491608]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 64.3, 0)
@@ -105,10 +112,6 @@ shape = SubResource("ConcavePolygonShape3D_4hihk")
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1450176998]
 _spawnable_scenes = PackedStringArray("uid://d10dh4m7kg8qu")
 spawn_path = NodePath("../EntitySpace")
-
-[node name="Spawner" parent="." unique_id=1303491388 instance=ExtResource("3_4dugh")]
-spawn_path = NodePath("../EntitySpace")
-preload_paths = Array[String](["res://items/scenes"])
 
 [node name="EntitySpace" type="Node3D" parent="." unique_id=157444669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1303172, 0)
@@ -165,9 +168,19 @@ amount = 5
 variability = 0.2
 item_scene = ExtResource("10_0i4oc")
 
-[node name="HandCamera" parent="EntitySpace" unique_id=1993583139 instance=ExtResource("11_73k8k")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -2.4303172, -1)
+[node name="HandCamSpawner" parent="EntitySpace" unique_id=1155574900 node_paths=PackedStringArray("target") instance=ExtResource("3_3wy1v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1.7709801, -1.1867437)
+target = NodePath(".")
+variability = 0.2
+item_scene = ExtResource("11_73k8k")
+
+[node name="HandCamera1" parent="EntitySpace" unique_id=1993583139 instance=ExtResource("11_73k8k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8, -1.7)
 item_type = SubResource("Resource_n3o0a")
+
+[node name="HandCamera2" parent="EntitySpace" unique_id=138136186 instance=ExtResource("11_73k8k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -2.8, -1.7)
+item_type = SubResource("Resource_4hmqs")
 
 [node name="CameraDevice" parent="." unique_id=716932691 instance=ExtResource("11_fwcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4999999, 5.5)
