@@ -37,6 +37,8 @@ func _process(_delta):
 		$EntitySpace/TorchSpawner.spawn_items()
 	if Input.is_key_pressed(KEY_3):
 		$EntitySpace/WrenchSpawner.spawn_items()
+	if Input.is_key_pressed(KEY_4):
+		$EntitySpace/HandCamSpawner.spawn_items()
 		
 	if multiplayer.is_server() and Input.is_action_just_pressed('toggle'):
 		_cycle_display()
