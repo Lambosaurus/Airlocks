@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c5emoxfbd8gxu" path="res://devices/camera_object.gd" id="1_g1p4s"]
 [ext_resource type="ArrayMesh" uid="uid://cpn64dqwljurm" path="res://devices/meshes/camera_Cylinder.res" id="2_g1p4s"]
+[ext_resource type="Script" path="res://devices/display_feed.gd" id="3_disp"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lx6bq"]
 points = PackedVector3Array(0.14712909, 0.099999994, 0.099999994, 0.14712909, 0.099999994, -0.097380936, -0.14812654, -0.099999994, -0.099999994, -0.1437155, 0.099999994, 0.099999994, -0.1437155, -0.097380936, 0.099999994, -0.1437155, 0.099999994, -0.097380936, 0.14712909, -0.097380936, 0.099999994, 0.14999999, -0.099654324, -0.099654324, 0.19773808, 0.050563075, -0.026067132, 0.19773808, -0.026067132, 0.050563075, 0.19773808, -0.047964387, -0.03154654, 0.19773808, -0.03154654, -0.047964387)
@@ -24,6 +25,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 shape = SubResource("ConvexPolygonShape3D_lx6bq")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=519038220]
+script = ExtResource("3_disp")
 
 [node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=852948502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)

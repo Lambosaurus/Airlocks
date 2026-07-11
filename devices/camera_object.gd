@@ -7,6 +7,6 @@ const GLOBAL_NETWORK := preload("res://devices/resources/global_network.tres")
 
 func _ready():
 	if not device: device = VideoDevice.new()
-	device.feed = $SubViewport
+	device.feed = $SubViewport as DisplayFeed
 	device.network = GLOBAL_NETWORK
 	device.identifier = device_name  # auto-joins via Device setter

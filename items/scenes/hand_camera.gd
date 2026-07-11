@@ -1,6 +1,6 @@
 extends Item
 
-@onready var feed := $SubViewport as SubViewport
+@onready var feed := $SubViewport as DisplayFeed
 
 func _ready():
 	super()

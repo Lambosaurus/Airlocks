@@ -1,5 +1,5 @@
 class_name FeedOverlay
-extends SubViewport
+extends DisplayFeed
 
 # A composable feed layer. Takes a source feed (SubViewport) and renders it as a
 # background with UI drawn on top; its own texture is the output feed. Because
@@ -9,7 +9,7 @@ extends SubViewport
 @onready var _background := $Background as TextureRect
 @onready var _label := $IdentifierLabel as Label
 
-var source: SubViewport:
+var source: DisplayFeed:
 	set(value):
 		source = value
 		if is_node_ready():
@@ -22,9 +22,7 @@ var label_text: String:
 			_label.text = value
 
 func _ready():
-	# Nested feeds render to a texture, not directly to screen, so they must
-	# update every frame or they go stale once no longer drawn to a surface.
-	render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	super()  # DisplayFeed enforces UPDATE_ALWAYS on this feed.
 	_apply_source()
 	_label.text = label_text
 
@@ -32,6 +30,5 @@ func _apply_source():
 	if not source:
 		_background.texture = null
 		return
-	# Keep the upstream feed live for the same reason (see _ready).
-	source.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	# The source is a DisplayFeed, so it keeps itself live — no need to touch it.
 	_background.texture = source.get_texture()

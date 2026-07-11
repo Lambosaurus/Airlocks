@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dvb80nrm6ndyh" path="res://devices/video_device.gd" id="2_k0n5c"]
 [ext_resource type="ArrayMesh" uid="uid://cpn64dqwljurm" path="res://devices/meshes/camera_Cylinder.res" id="2_lmp3j"]
 [ext_resource type="Script" uid="uid://bolpnnfgxy16k" path="res://items/device_item.gd" id="3_s4cxh"]
+[ext_resource type="Script" path="res://devices/display_feed.gd" id="4_disp"]
 
 [sub_resource type="Resource" id="Resource_75xne"]
 resource_local_to_scene = true
@@ -42,6 +43,7 @@ shape = SubResource("ConvexPolygonShape3D_k0n5c")
 transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -0.1, 0, 0)
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1512940439]
+script = ExtResource("4_disp")
 
 [node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=778584020]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.2, 0, 0)
