@@ -15,9 +15,11 @@ signal item_activated(state: bool)
 @export var _item_type_path: String: # Store resource path for synchronizer
 	set(value):
 		_item_type_path = value
-		# Only load from the path when we don't already hold an instance
-		# (scene-embedded / local-to-scene types are set directly above).
-		if value and not _item_type:
+		# Load from the path only when it names a different resource than we
+		# already hold. Scene-embedded / local-to-scene types have an empty
+		# path and are set directly by the item_type setter; runtime-assigned
+		# shared types (e.g. spawners) must still override on clients.
+		if value and (not _item_type or _item_type.resource_path != value):
 			_item_type = load(value)
 
 var _item_type: ItemType # private item variable to detach resource name sync
@@ -68,7 +70,10 @@ func _apply_device_identifier():
 	var dev: Device = item_type.device
 	if dev.network != GLOBAL_NETWORK:
 		dev.network = GLOBAL_NETWORK
-	if not String(device_identifier).is_empty():
+	# Guard against re-joining under the same id. device_identifier is synced
+	# continuously, so its setter fires every tick on clients; without this the
+	# Device would leave+rejoin (and spam device_left/device_joined) every tick.
+	if not String(device_identifier).is_empty() and dev.identifier != device_identifier:
 		dev.identifier = device_identifier
 	
 func init_synchronizer():
@@ -112,9 +117,10 @@ func _ready():
 			# Client, or an id already present: ensure the device is joined.
 			_apply_device_identifier()
 
-func _exit_tree():
-	if _is_device_item() and item_type.device.network:
-		item_type.device.network.leave(item_type.device.identifier)
+# NOTE: intentionally no _exit_tree leave. Transfers (SpawnHandler.move_to_space)
+# duplicate the item, and the duplicate SHARES this item's Device resource. A
+# freed original leaving the network would erase the registration the live
+# duplicate is still using. Entries are ref-counted and reused by id on rejoin.
 
 @rpc("call_local", "any_peer")
 func activate():
