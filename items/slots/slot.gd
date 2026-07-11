@@ -26,7 +26,6 @@ func add_to_slot(body: Item):
 	var id := NodeManager.ensure_id(body)
 	NodeManager.reparent_to(id, hold_ref)
 
-	body.mesh.set_layer_mask_value(12, false)
 	if body.hold_point and body.hold_point != body:
 		body.position = -body.hold_point.position
 		body.rotation = body.hold_point.rotation
