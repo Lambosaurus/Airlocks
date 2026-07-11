@@ -8,14 +8,14 @@ signal device_left(device: Device, identifier: StringName)
 
 var _next_generated_id: int = 0
 
-# Monotonic, stable across leave/rejoin. Server-only caller.
+# Assigns a unique id to a device that has no authored identifier (e.g. a
+# dynamically spawned device). Monotonic and stable across leave/rejoin.
 func generate_identifier() -> StringName:
 	var id := &"device_" + str(_next_generated_id)
 	_next_generated_id += 1
 	return id
 
-# Kept for join()'s default arg. Delegates so both paths share one counter and
-# namespace (the old len()-based value could collide with generate_identifier).
+# join()'s default arg falls back to this when a device has no authored id.
 func get_next_identifier():
 	return generate_identifier()
 
@@ -43,3 +43,7 @@ func get_first_device_identifier():
 	
 func get_first_device():
 	return network_devices.values().front()
+
+# Cursor for cycling through the network's devices (e.g. a display switching feeds).
+func iterator() -> DeviceNetworkIterator:
+	return DeviceNetworkIterator.new(self)

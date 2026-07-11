@@ -15,17 +15,17 @@ func _ready():
 	_configure_test_devices()
 	
 @onready var display_unit := $NetworkedDisplayUnit as NetworkedDisplayUnit
+@onready var _device_cycler := GLOBAL_NETWORK.iterator()
 	
 func _configure_test_devices():
 	# Devices self-join the shared network on spawn; just wire the display up.
 	display_unit.connect_to_network(GLOBAL_NETWORK)
 	display_unit.current_device_identifier = &"wall_cam"
 	
-func _toggle_test_display():
-	if display_unit.current_device_identifier == &'hand_cam':
-		display_unit.current_device_identifier = &'wall_cam'
-	else:
-		display_unit.current_device_identifier = &'hand_cam'
+func _cycle_display():
+	var device = _device_cycler.next()
+	if device:
+		display_unit.current_device_identifier = device.identifier
 	
 func _process(_delta):
 	if Input.is_key_pressed(KEY_ESCAPE):
@@ -39,7 +39,7 @@ func _process(_delta):
 		$EntitySpace/WrenchSpawner.spawn_items()
 		
 	if multiplayer.is_server() and Input.is_action_just_pressed('toggle'):
-		_toggle_test_display()
+		_cycle_display()
 		
 func add_player(id: int): 
 	var p = PLAYER_SCENE.instantiate()

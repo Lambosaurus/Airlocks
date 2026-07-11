@@ -23,10 +23,11 @@ extends Resource
 		reconnect()
 	get(): return _network
 
-# Register on the current network under the current identifier, if both are set.
+# Register on the current network. join() reuses our identifier, or assigns a
+# generated one (get_next_identifier) when we have none — e.g. a spawned device.
 func reconnect():
-	if _network and not String(_identifier).is_empty():
-		_network.join(self, _identifier)
+	if _network:
+		_network.join(self)
 
 var _identifier: StringName
 var _network: DeviceNetwork
