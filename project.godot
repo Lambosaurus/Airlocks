@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 NetworkService="*uid://cc8xg0r2k8upa"
-SpawnHandler="*uid://d23b022tqslsw"
 EntityService="*uid://5vewg444o3t2"
 NetworkPlacement="*res://services/network_placement.gd"
 
