@@ -77,18 +77,9 @@ func _apply_device_identifier():
 		dev.identifier = device_identifier
 	
 func init_synchronizer():
-	# Items are transferred between spaces via duplicate() (see SpawnHandler),
-	# which copies this runtime-added synchronizer along with the node. Adopt an
-	# existing one instead of adding a second that would desync against clients
-	# (which receive a fresh scene instance with only one synchronizer).
-	for child in get_children():
-		if child is MultiplayerSynchronizer:
-			synchronizer = child
-			return
-
+	# Items are persistent (NetworkPlacement reparents them; they are never
+	# duplicated), so each spawns exactly one synchronizer at a stable path.
 	synchronizer = MultiplayerSynchronizer.new()
-	# Explicit name so server (may be a duplicate) and client (fresh instance)
-	# resolve the synchronizer at the same node path.
 	synchronizer.name = "ItemSynchronizer"
 
 	var replication_config = SceneReplicationConfig.new()
@@ -117,10 +108,10 @@ func _ready():
 			# Client, or an id already present: ensure the device is joined.
 			_apply_device_identifier()
 
-# NOTE: intentionally no _exit_tree leave. Transfers (SpawnHandler.move_to_space)
-# duplicate the item, and the duplicate SHARES this item's Device resource. A
-# freed original leaving the network would erase the registration the live
-# duplicate is still using. Entries are ref-counted and reused by id on rejoin.
+# NOTE: no _exit_tree network-leave. Items are persistent — NetworkPlacement
+# reparents them rather than duplicating — so a device stays registered under one
+# id for the item's whole life. Despawn cleanup, if ever needed, belongs in
+# NetworkPlacement.despawn.
 
 @rpc("call_local", "any_peer")
 func activate():
