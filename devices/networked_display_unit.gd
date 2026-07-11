@@ -1,6 +1,8 @@
 class_name NetworkedDisplayUnit
 extends Node3D
 
+const FEED_OVERLAY := preload("res://devices/feed_overlay.tscn")
+
 signal device_changed(device: VideoDevice)
 
 @export var network: DeviceNetwork
@@ -14,6 +16,14 @@ signal device_changed(device: VideoDevice)
 		device_changed.emit(value)
 	get():
 		return network.find(current_device_identifier)
+
+# Local presentation layer between the raw camera feed and the Display. Each
+# display unit builds its own; nothing here is networked.
+var _overlay: FeedOverlay
+
+func _ready():
+	_overlay = FEED_OVERLAY.instantiate()
+	add_child(_overlay)
 	
 func connect_to_network(new_network: DeviceNetwork):
 	if network: network.device_joined.disconnect(update_device)
@@ -23,7 +33,9 @@ func connect_to_network(new_network: DeviceNetwork):
 	
 func set_display_feed(device: VideoDevice):
 	if device and device.feed:
-		$Display.feed = device.feed
+		_overlay.source = device.feed
+		_overlay.label_text = String(device.identifier)
+		$Display.feed = _overlay
 
 func update_device(device: Device, _identifier: StringName):
 	if device.identifier == current_device_identifier:
