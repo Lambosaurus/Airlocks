@@ -12,7 +12,7 @@ var assigned: Item
 @export var hold_point: Node3D
 
 # The placement ref that puts an item at this slot's hold point.
-var hold_ref: Dictionary:
+var hold_ref: PlacementRef:
 	get(): return NodeManager.get_world_ref(NodeManager.get_world_path(hold_point))
 
 # Placement is the server's responsibility.
