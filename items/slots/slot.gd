@@ -15,19 +15,11 @@ var assigned: Item
 func _enter_tree():
 	set_multiplayer_authority(1)
 
-# This item's placement id, adopting it lazily if it's an authored node that is
-# not managed yet.
-func _placement_id(item: Item) -> StringName:
-	var id := NetworkPlacement.id_of(item)
-	if id == &"":
-		id = NetworkPlacement.adopt(item, NetworkPlacement.make_world_ref())
-	return id
-
 func add_to_slot(body: Item):
 	if not multiplayer.is_server(): return
 	if assigned: return
 
-	var id := _placement_id(body)
+	var id := NetworkPlacement.ensure_id(body)
 	var hand_ref := NetworkPlacement.make_world_ref(NetworkPlacement.world_root.get_path_to(hold_point))
 	NetworkPlacement.reparent_to(id, hand_ref)
 

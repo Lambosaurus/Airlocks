@@ -49,6 +49,15 @@ func id_of(node: Node) -> StringName:
 			return id
 	return &""
 
+# This node's placement id, guaranteed. If it isn't managed yet — e.g. an
+# authored item sitting in the world — adopt it at the world root and return the
+# new id. Server-only, since adoption mutates the registry and replicates.
+func ensure_id(node: Node) -> StringName:
+	var id := id_of(node)
+	if id == &"":
+		id = adopt(node, make_world_ref())
+	return id
+
 func _apply_spawn(id: StringName, source: Dictionary, parent_ref: Dictionary) -> void:
 	var scene := load(source["scene_path"]) as PackedScene
 	var node := scene.instantiate()
