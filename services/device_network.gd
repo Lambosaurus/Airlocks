@@ -15,16 +15,20 @@ func generate_identifier() -> StringName:
 	_next_generated_id += 1
 	return id
 
-# join()'s default arg falls back to this when a device has no authored id.
+# Used by join() when a device joins without an identifier of its own.
 func get_next_identifier():
 	return generate_identifier()
 
-func join(device: Device, identifier: StringName = device.identifier if device.identifier else get_next_identifier()) -> StringName:
+func join(device: Device, identifier: StringName = &"") -> StringName:
+	# No identifier given: reuse the device's authored one, or generate a new
+	# one for a spawned/id-less device.
+	if not identifier:
+		identifier = device.identifier if device.identifier else get_next_identifier()
 	network_devices.set(identifier, device)
 	device._identifier = identifier
 	device._network = self
 	device_joined.emit(device, identifier)
-	
+
 	return identifier
 	
 func leave(identifier: StringName) -> bool:
