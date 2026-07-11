@@ -42,3 +42,27 @@ func _resolve_parent(parent_ref: Dictionary) -> Node:
 func node_of(id: StringName) -> Node:
 	var e = _entries.get(id)
 	return e["node"] if e else null
+
+func _apply_spawn(id: StringName, source: Dictionary, parent_ref: Dictionary) -> void:
+	var scene := load(source["scene_path"]) as PackedScene
+	var node := scene.instantiate()
+	node.name = str(id)  # deterministic name -> stable paths across peers
+	var parent := _resolve_parent(parent_ref)
+	parent.add_child(node)
+	_entries[id] = { "node": node, "source": source, "parent_ref": parent_ref }
+
+func _apply_reparent(id: StringName, parent_ref: Dictionary) -> void:
+	var e = _entries.get(id)
+	if not e: return
+	var node: Node = e["node"]
+	var parent := _resolve_parent(parent_ref)
+	e["parent_ref"] = parent_ref
+	if parent and node.get_parent() != parent:
+		node.reparent(parent, true)  # keep_global_transform
+
+func _apply_despawn(id: StringName) -> void:
+	var e = _entries.get(id)
+	if not e: return
+	if is_instance_valid(e["node"]):
+		e["node"].queue_free()
+	_entries.erase(id)
