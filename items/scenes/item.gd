@@ -1,8 +1,6 @@
 class_name Item
 extends RigidBody3D
 
-const GLOBAL_NETWORK := preload("res://devices/resources/global_network.tres")
-
 signal item_activated(state: bool)
 
 @export_category("Configuration")
@@ -35,13 +33,6 @@ var _item_type: ItemType # private item variable to detach resource name sync
 			set_collision_layer_value(9, true)
 @export var activated = false
 
-# Replicated so every peer's device joins the network under the same id.
-# Resolved once on the server (authored name wins, else a generated id).
-@export var device_identifier: StringName:
-	set(value):
-		device_identifier = value
-		_apply_device_identifier()
-
 @export_group("Physical 3D")
 @export var mesh: MeshInstance3D
 
@@ -56,26 +47,6 @@ func init_type():
 	item_type.initialize(self)
 	_initialized = true
 
-func _is_device_item() -> bool:
-	return item_type is DeviceItem and item_type.device != null
-
-func _resolve_device_identifier() -> StringName:
-	var authored: StringName = item_type.device.identifier
-	if not String(authored).is_empty():
-		return authored
-	return GLOBAL_NETWORK.generate_identifier()
-
-func _apply_device_identifier():
-	if not _is_device_item(): return
-	var dev: Device = item_type.device
-	if dev.network != GLOBAL_NETWORK:
-		dev.network = GLOBAL_NETWORK
-	# Guard against re-joining under the same id. device_identifier is synced
-	# continuously, so its setter fires every tick on clients; without this the
-	# Device would leave+rejoin (and spam device_left/device_joined) every tick.
-	if not String(device_identifier).is_empty() and dev.identifier != device_identifier:
-		dev.identifier = device_identifier
-	
 func init_synchronizer():
 	# Items are persistent (NetworkPlacement reparents them; they are never
 	# duplicated), so each spawns exactly one synchronizer at a stable path.
@@ -90,7 +61,6 @@ func init_synchronizer():
 	#replication_config.property_set_replication_mode(^":_item_type_path", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 	replication_config.add_property(^":rotation")
 	replication_config.add_property(^":activated")
-	replication_config.add_property(^":device_identifier")
 	#replication_config.property_set_replication_mode(^":activated", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 
 	synchronizer.replication_config = replication_config
@@ -99,19 +69,6 @@ func init_synchronizer():
 func _ready():
 	init_type()
 	init_synchronizer()
-	if _is_device_item():
-		if multiplayer.is_server() and String(device_identifier).is_empty():
-			# Setting the property runs _apply_device_identifier() via its setter
-			# and replicates to clients.
-			device_identifier = _resolve_device_identifier()
-		else:
-			# Client, or an id already present: ensure the device is joined.
-			_apply_device_identifier()
-
-# NOTE: no _exit_tree network-leave. Items are persistent — NetworkPlacement
-# reparents them rather than duplicating — so a device stays registered under one
-# id for the item's whole life. Despawn cleanup, if ever needed, belongs in
-# NetworkPlacement.despawn.
 
 @rpc("call_local", "any_peer")
 func activate():

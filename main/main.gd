@@ -1,6 +1,7 @@
 extends Node3D
 
 const PLAYER_SCENE = preload("res://actors/player.tscn")
+const GLOBAL_NETWORK = preload("res://devices/resources/global_network.tres")
 
 func _ready():
 	NetworkPlacement.set_world_root($EntitySpace)
@@ -13,19 +14,18 @@ func _ready():
 
 	_configure_test_devices()
 	
-@onready var router := $DeviceRouter as DeviceRouter
 @onready var display_unit := $NetworkedDisplayUnit as NetworkedDisplayUnit
 	
 func _configure_test_devices():
 	# Devices self-join the shared network on spawn; just wire the display up.
-	display_unit.connect_to_network(router.network)
+	display_unit.connect_to_network(GLOBAL_NETWORK)
 	display_unit.current_device_identifier = &"wall_cam"
 	
 func _toggle_test_display():
-	if display_unit.current_device_identifier == 'hand_cam':
-		display_unit.current_device_identifier = 'wall_cam'
+	if display_unit.current_device_identifier == &'hand_cam':
+		display_unit.current_device_identifier = &'wall_cam'
 	else:
-		display_unit.current_device_identifier = 'hand_cam'
+		display_unit.current_device_identifier = &'hand_cam'
 	
 func _process(_delta):
 	if Input.is_key_pressed(KEY_ESCAPE):
