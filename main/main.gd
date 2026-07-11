@@ -4,7 +4,7 @@ const PLAYER_SCENE = preload("res://actors/player.tscn")
 const GLOBAL_NETWORK = preload("res://devices/resources/global_network.tres")
 
 func _ready():
-	NetworkPlacement.set_world_root($EntitySpace)
+	NodeManager.set_world_root($EntitySpace)
 
 	if multiplayer.is_server():
 		NetworkService.player_connected.connect(add_player)

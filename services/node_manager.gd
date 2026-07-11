@@ -1,11 +1,19 @@
 extends Node
 
-# Structure-only networked placement. Server-authoritative. Owns a registry of
-# managed nodes and (later) replicates spawn/adopt/reparent/despawn. Continuous
-# state (position) stays on each node's MultiplayerSynchronizer; no transform is
-# stored here. Written dependency-free so it can run in a standalone test harness.
+# Server-authoritative manager for where managed nodes live in the tree. Owns a
+# registry of managed nodes and replicates spawn/adopt/reparent/despawn. Only
+# hierarchy is managed here — continuous state (position) stays on each node's
+# MultiplayerSynchronizer. Written dependency-free so it can run in a standalone
+# test harness.
 
 const WORLD := &"__world__"
+
+# Emitted once the manager has its initial state: immediately on the server, and
+# on a client after the first snapshot is applied. is_loaded guards against
+# re-applying a later snapshot.
+signal loaded
+
+var is_loaded: bool = false
 
 # id(StringName) -> { node: Node, source: Dictionary, parent_ref: Dictionary }
 var _entries: Dictionary = {}
@@ -14,17 +22,29 @@ var world_root: Node
 
 func set_world_root(root: Node) -> void:
 	world_root = root
+	# The server is authoritative, so it is loaded as soon as it has its root.
+	if multiplayer and multiplayer.is_server():
+		_mark_loaded()
+
+func _mark_loaded() -> void:
+	if is_loaded: return
+	is_loaded = true
+	loaded.emit()
 
 func _generate_id() -> StringName:
 	var id := &"place_" + str(_next_id)
 	_next_id += 1
 	return id
 
-func make_world_ref(sub_path: NodePath = ^"") -> Dictionary:
+func get_world_ref(sub_path: NodePath = ^"") -> Dictionary:
 	return { "anchor": WORLD, "sub_path": sub_path }
 
-func make_managed_ref(anchor_id: StringName, sub_path: NodePath = ^"") -> Dictionary:
+func get_managed_ref(anchor_id: StringName, sub_path: NodePath = ^"") -> Dictionary:
 	return { "anchor": anchor_id, "sub_path": sub_path }
+
+# Path from the world root to a node, for building a world ref that targets it.
+func get_world_path(node: Node) -> NodePath:
+	return world_root.get_path_to(node)
 
 func _resolve_parent(parent_ref: Dictionary) -> Node:
 	var base: Node
@@ -55,7 +75,7 @@ func id_of(node: Node) -> StringName:
 func ensure_id(node: Node) -> StringName:
 	var id := id_of(node)
 	if id == &"":
-		id = adopt(node, make_world_ref())
+		id = adopt(node, get_world_ref())
 	return id
 
 func _apply_spawn(id: StringName, source: Dictionary, parent_ref: Dictionary) -> void:
@@ -97,7 +117,7 @@ func spawn(scene_path: String, parent_ref: Dictionary) -> StringName:
 
 func adopt(node: Node, parent_ref: Dictionary) -> StringName:
 	var id := _generate_id()
-	var adopt_path := world_root.get_path_to(node)
+	var adopt_path := get_world_path(node)
 	var source := { "kind": "adopt", "adopt_path": adopt_path }
 	_entries[id] = { "node": node, "source": source, "parent_ref": parent_ref }
 	_apply_reparent(id, parent_ref)
@@ -155,11 +175,13 @@ func _build_snapshot() -> Array:
 
 @rpc("authority", "call_remote", "reliable")
 func _receive_snapshot(snapshot: Array) -> void:
+	if is_loaded: return  # only the first snapshot builds our initial state
 	for row in snapshot:
 		if row["source"]["kind"] == "spawn":
 			_apply_spawn(row["id"], row["source"], row["parent_ref"])
 		else:
 			_apply_adopt(row["id"], row["source"]["adopt_path"], row["parent_ref"])
+	_mark_loaded()
 
 func _topological_order() -> Array:
 	var result: Array = []

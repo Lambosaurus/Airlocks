@@ -11,6 +11,10 @@ var assigned: Item
 
 @export var hold_point: Node3D
 
+# The placement ref that puts an item at this slot's hold point.
+var hold_ref: Dictionary:
+	get(): return NodeManager.get_world_ref(NodeManager.get_world_path(hold_point))
+
 # Placement is the server's responsibility.
 func _enter_tree():
 	set_multiplayer_authority(1)
@@ -19,9 +23,8 @@ func add_to_slot(body: Item):
 	if not multiplayer.is_server(): return
 	if assigned: return
 
-	var id := NetworkPlacement.ensure_id(body)
-	var hand_ref := NetworkPlacement.make_world_ref(NetworkPlacement.world_root.get_path_to(hold_point))
-	NetworkPlacement.reparent_to(id, hand_ref)
+	var id := NodeManager.ensure_id(body)
+	NodeManager.reparent_to(id, hold_ref)
 
 	body.mesh.set_layer_mask_value(12, false)
 	if body.hold_point and body.hold_point != body:
@@ -38,8 +41,8 @@ func take_from_slot():
 	if not multiplayer.is_server(): return
 	if not assigned: return
 
-	var id := NetworkPlacement.id_of(assigned)
-	NetworkPlacement.reparent_to(id, NetworkPlacement.make_world_ref())
+	var id := NodeManager.id_of(assigned)
+	NodeManager.reparent_to(id, NodeManager.get_world_ref())
 	assigned.held = false
 	var removed = assigned
 	assigned = null

@@ -48,7 +48,7 @@ func init_type():
 	_initialized = true
 
 func init_synchronizer():
-	# Items are persistent (NetworkPlacement reparents them; they are never
+	# Items are persistent (NodeManager reparents them; they are never
 	# duplicated), so each spawns exactly one synchronizer at a stable path.
 	synchronizer = MultiplayerSynchronizer.new()
 	synchronizer.name = "ItemSynchronizer"
