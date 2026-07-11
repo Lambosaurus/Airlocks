@@ -6,9 +6,6 @@ extends Resource
 signal device_joined(device: Device, identifier: StringName)
 signal device_left(device: Device, identifier: StringName)
 
-func get_next_identifier():
-	return &"device_" + str(len(network_devices))
-
 var _next_generated_id: int = 0
 
 # Monotonic, stable across leave/rejoin. Server-only caller.
@@ -16,6 +13,11 @@ func generate_identifier() -> StringName:
 	var id := &"device_" + str(_next_generated_id)
 	_next_generated_id += 1
 	return id
+
+# Kept for join()'s default arg. Delegates so both paths share one counter and
+# namespace (the old len()-based value could collide with generate_identifier).
+func get_next_identifier():
+	return generate_identifier()
 
 func join(device: Device, identifier: StringName = device.identifier if device.identifier else get_next_identifier()) -> StringName:
 	network_devices.set(identifier, device)
