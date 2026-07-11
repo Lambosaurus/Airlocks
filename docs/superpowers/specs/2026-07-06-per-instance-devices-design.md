@@ -52,18 +52,31 @@ The identifier moves out of the shared resource and becomes replicated item stat
 - **Resolution rule (server, at first spawn):**
   - If the embedded device resource has an authored, non-empty name → use it verbatim.
     (Small known set; author guarantees uniqueness.)
-  - If blank → the server generates a unique id from a **monotonic counter** owned by the
-    spawning authority (not `DeviceNetwork.get_next_identifier()`, whose dict-length basis is
-    not stable across leave/rejoin). (Many identical dynamic items.)
+  - If blank → the server generates a unique id from a **monotonic counter** on
+    `DeviceNetwork` (`generate_identifier()`, server-only caller). The legacy
+    `get_next_identifier()` delegates to it so both share one counter and namespace (its
+    old dict-length basis was not stable across leave/rejoin and could collide). (Many
+    identical dynamic items.)
 - The resolved value replicates to clients, so every peer's local-to-scene device joins the
   `DeviceNetwork` under the same id.
-- It is a plain property on the item, so `duplicate()` carries it through a transfer; the
-  rebuilt item rejoins the network under the same id.
+- It is a plain property on the item, so `duplicate()` carries it through a transfer.
+- Applying the id is **idempotent**: `_apply_device_identifier()` only reassigns
+  `Device.identifier` when it actually changes. `device_identifier` is synced continuously,
+  so its setter fires every tick on clients — without the guard the device would leave+rejoin
+  (and spam `device_left`/`device_joined`) every tick.
 
-This reuses existing wiring: `NetworkedDisplayUnit` already listens to `device_joined`, so
-when a grabbed camera is destroyed and rebuilt, its device rejoins under the same id,
-`device_joined` fires, and the display re-resolves it (one-frame flicker at worst). This only
-works because the id is stable — which is exactly what this scheme guarantees.
+**Transfer subtlety (shared Device).** `SpawnHandler.move_to_space` duplicates the item, and
+`node.duplicate()` makes the duplicate **share** the original's `Device` resource (verified).
+So the item deliberately does **not** leave the network on `_exit_tree`: the freed original
+would erase the registration the live duplicate is still using. Registry entries are
+ref-counted (the `DeviceNetwork` dictionary keeps the `Device` alive) and reused by id, so no
+exit-leave is needed. On clients a transfer is a fresh despawn+respawn, and the fresh
+instance's device (blank id) rejoins under the replicated id, replacing any stale entry.
+
+This reuses existing wiring: `NetworkedDisplayUnit` listens to `device_joined`, so a client's
+rebuilt camera fires `device_joined` under the same id and the display re-resolves the feed
+(one-frame flicker at worst). This works only because the id is stable — which is exactly
+what this scheme guarantees.
 
 ### 3. Where the "resolve id + join network" logic lives — option (a)
 
@@ -74,13 +87,15 @@ device types accumulate, revisit extracting a dedicated `DeviceCarrier` child no
 ## Data flow (grab a hand-camera being viewed on a display)
 
 1. Server: player grabs camera → `SpawnHandler.move_to_space` duplicates the item (carrying
-   `device_identifier`), frees the original.
-2. Original freed → its device leaves the network → `device_left`.
-3. Duplicate enters the slot's spawn space → `_ready` → local-to-scene device joins under the
-   carried `device_identifier` → `device_joined`.
-4. `MultiplayerSpawner` replicates the despawn+spawn to clients, which instantiate fresh
-   scenes; their local-to-scene devices join under the replicated `device_identifier`.
-5. `NetworkedDisplayUnit.update_device` (bound to `device_joined`) re-resolves the feed.
+   `device_identifier`), frees the original. The duplicate **shares** the original's `Device`.
+2. Duplicate enters the slot's spawn space → `_ready` → `_apply_device_identifier()` sees the
+   shared device already registered under the same id (idempotent guard) → no-op. The freed
+   original does **not** leave (no `_exit_tree` leave), so the registration is preserved.
+3. `MultiplayerSpawner` replicates the despawn+spawn to clients, which instantiate fresh
+   scenes with their own local-to-scene devices (blank id); those rejoin under the replicated
+   `device_identifier`, replacing the stale entry → `device_joined`.
+4. `NetworkedDisplayUnit.update_device` (bound to `device_joined`) re-resolves the feed on
+   clients.
 
 ## Out of scope
 

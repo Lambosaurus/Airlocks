@@ -100,13 +100,20 @@ Replace lines 7-18 (the `item_type` and `_item_type_path` exported properties an
 @export var _item_type_path: String: # Store resource path for synchronizer
 	set(value):
 		_item_type_path = value
-		# Only load from the path when we don't already hold an instance
-		# (scene-embedded / local-to-scene types are set directly above).
-		if value and not _item_type:
+		# Load from the path only when it names a different resource than we
+		# already hold. Scene-embedded / local-to-scene types have an empty
+		# path and are set directly above; runtime-assigned shared types
+		# (e.g. spawners) must still override on clients.
+		if value and (not _item_type or _item_type.resource_path != value):
 			_item_type = load(value)
 
 var _item_type: ItemType # private item variable to detach resource name sync
 ```
+
+> Note: the original plan used `if value and not _item_type`, which blocked *all*
+> runtime item-type changes from replicating to clients (a client's scene-baked type is
+> always non-null). Code review caught this; the path-difference compare above is the
+> shipped version.
 
 - [ ] **Step 2: Parse-check**
 
@@ -186,9 +193,11 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 **Files:**
 - Modify: `services/device_network.gd:9-10`
 
-- [ ] **Step 1: Add the generator (leave `get_next_identifier` in place; it is still referenced by `join`'s default arg)**
+- [ ] **Step 1: Add the generator and route `get_next_identifier` through it**
 
-After the `network_devices` declaration / near `get_next_identifier`, add:
+Replace `get_next_identifier` with the generator plus a delegating shim (so `join`'s default
+arg and the generated ids share one counter and namespace — the old dict-length value could
+collide with generated ids):
 
 ```gdscript
 var _next_generated_id: int = 0
@@ -198,7 +207,15 @@ func generate_identifier() -> StringName:
 	var id := &"device_" + str(_next_generated_id)
 	_next_generated_id += 1
 	return id
+
+# Kept for join()'s default arg. Delegates so both paths share one counter and
+# namespace (the old len()-based value could collide with generate_identifier).
+func get_next_identifier():
+	return generate_identifier()
 ```
+
+> Note: the original plan left the old `len()`-based `get_next_identifier` in place; code
+> review flagged the shared-namespace collision, so the shipped version delegates as above.
 
 - [ ] **Step 2: Parse-check**
 
@@ -254,7 +271,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 Add the replicated `device_identifier` and the guarded device logic to `item.gd`. Uses the shared global network (same cached resource `DeviceRouter` and the display unit already use), and the `Device` resource's existing auto-join setters.
 
 **Files:**
-- Modify: `items/scenes/item.gd` (add constant, property, helpers; extend `init_synchronizer` and `_ready`; add `_exit_tree`)
+- Modify: `items/scenes/item.gd` (add constant, property, helpers; extend `init_synchronizer` and `_ready`; no `_exit_tree` — see Step 6)
 
 - [ ] **Step 1: Add the global network constant near the top of the script (after `extends RigidBody3D`)**
 
@@ -300,9 +317,15 @@ func _apply_device_identifier():
 	var dev: Device = item_type.device
 	if dev.network != GLOBAL_NETWORK:
 		dev.network = GLOBAL_NETWORK
-	if not String(device_identifier).is_empty():
+	# Guard against re-joining under the same id. device_identifier is synced
+	# continuously, so its setter fires every tick on clients; without this the
+	# Device would leave+rejoin (and spam device_left/device_joined) every tick.
+	if not String(device_identifier).is_empty() and dev.identifier != device_identifier:
 		dev.identifier = device_identifier
 ```
+
+> Note: the trailing idempotency guard (`dev.identifier != device_identifier`) was added in
+> code review — without it, continuous sync churned the network every tick.
 
 - [ ] **Step 5: Drive resolution from `_ready` (extend the existing `_ready`)**
 
@@ -330,12 +353,19 @@ func _ready():
 			_apply_device_identifier()
 ```
 
-- [ ] **Step 6: Leave the network on exit (add new method)**
+- [ ] **Step 6: Do NOT add an `_exit_tree` network-leave**
+
+The original plan added an `_exit_tree` that left the network. Code review (with a spike)
+showed that `node.duplicate()` in the transfer path makes the duplicate **share** the
+original's `Device` resource, so a freed original leaving the network erases the live
+duplicate's registration. Registry entries are ref-counted and reused by id, so no
+exit-leave is needed. Add this comment instead of an `_exit_tree` method:
 
 ```gdscript
-func _exit_tree():
-	if _is_device_item() and item_type.device.network:
-		item_type.device.network.leave(item_type.device.identifier)
+# NOTE: intentionally no _exit_tree leave. Transfers (SpawnHandler.move_to_space)
+# duplicate the item, and the duplicate SHARES this item's Device resource. A
+# freed original leaving the network would erase the registration the live
+# duplicate is still using. Entries are ref-counted and reused by id on rejoin.
 ```
 
 - [ ] **Step 7: Parse-check**
@@ -500,6 +530,7 @@ Headless scripts can't validate live replication (Steam autoload). This is the a
 
 ## Self-review notes
 
-- **Spec coverage:** local-to-scene (T3), delete camera.tres + gitignore .tmp (T9), replicated server-resolved identifier with authored-wins/counter (T4, T6), survive transfer via property copy + `_exit_tree` leave (T6), VideoDevice._init cleanup (T5), option (a) placement on `Item` guarded by `DeviceItem` (T6). Added T2 (item_type instance retention) — a prerequisite the spec implied but didn't state. Added T1 spike to de-risk Godot behaviors.
+- **Spec coverage:** local-to-scene (T3), delete camera.tres + gitignore .tmp (T9), replicated server-resolved identifier with authored-wins/counter (T4, T6), survive transfer via property copy + shared-device registration with no `_exit_tree` leave (T6), VideoDevice._init cleanup (T5), option (a) placement on `Item` guarded by `DeviceItem` (T6). Added T2 (item_type instance retention) — a prerequisite the spec implied but didn't state. Added T1 spike to de-risk Godot behaviors.
+- **Post-review corrections (folded in above):** `_item_type_path` reloads on path *difference* not just emptiness (T2); `get_next_identifier` delegates to `generate_identifier` (T4); `_apply_device_identifier` guards against same-id rejoin (T6 Step 4); no `_exit_tree` leave because transfers share the `Device` (T6 Step 6).
 - **Ambiguity resolved:** the monotonic counter lives on `DeviceNetwork` (`generate_identifier`), server-only caller.
 - **Known limitation (documented, in scope to accept):** runtime-assigned *device* item types (a `DeviceItem` set by a spawner rather than embedded in a scene) would need re-application of `device_identifier` after `_item_type_path` loads on the client. No such item exists today (device items are scene-embedded); revisit if one is added.
