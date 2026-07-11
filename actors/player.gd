@@ -147,6 +147,13 @@ func handle_light_toggle():
 		$Head/SpotLight3D.visible = !$Head/SpotLight3D.visible
 
 func _enter_tree():
+	# Client-authoritative movement: each player owns its own node. Deliberate
+	# for now — co-op means no anti-cheat need, and local movement stays
+	# responsive (no input round-trip). The cost is a mixed-authority seam
+	# against the server-owned physics world (items, and eventually moving
+	# ships). Revisit when players need to ride moving ships: doing that well is
+	# server-authoritative players + client-side prediction (netfox), which is
+	# one combined decision, not two. See device/placement design docs.
 	set_multiplayer_authority(id)
 
 func _ready() -> void:
