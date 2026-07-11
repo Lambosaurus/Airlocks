@@ -5,6 +5,7 @@ const HAND_CAMERA_SCENE = preload("res://items/scenes/hand_camera.tscn")
 
 func _ready():
 	SpawnHandler.set_global_spawn_space($EntitySpace)
+	NetworkPlacement.set_world_root($EntitySpace)
 
 	if multiplayer.is_server():
 		NetworkService.player_connected.connect(add_player)
