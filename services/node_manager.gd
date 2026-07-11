@@ -17,8 +17,8 @@ signal loaded
 
 var is_loaded: bool = false
 
-# id(StringName) -> { node: Node, source: PlacementSource, parent_ref: PlacementRef }
-var _entries: Dictionary = {}
+# id -> NodePlacement (node, source, parent_ref). Internal only, never wired.
+var _entries: Dictionary[StringName, NodePlacement] = {}
 var _next_id: int = 0
 var world_root: Node
 
@@ -53,20 +53,20 @@ func _resolve_parent(parent_ref: PlacementRef) -> Node:
 	if parent_ref.is_world():
 		base = world_root
 	else:
-		var anchor_entry = _entries.get(parent_ref.anchor)
+		var anchor_entry: NodePlacement = _entries.get(parent_ref.anchor)
 		if not anchor_entry: return null
-		base = anchor_entry["node"]
+		base = anchor_entry.node
 	if not base: return null
 	if parent_ref.sub_path.is_empty(): return base
 	return base.get_node_or_null(parent_ref.sub_path)
 
 func node_of(id: StringName) -> Node:
-	var e = _entries.get(id)
-	return e["node"] if e else null
+	var e: NodePlacement = _entries.get(id)
+	return e.node if e else null
 
 func id_of(node: Node) -> StringName:
 	for id in _entries:
-		if _entries[id]["node"] == node:
+		if _entries[id].node == node:
 			return id
 	return &""
 
@@ -85,22 +85,22 @@ func _apply_spawn(id: StringName, source: PlacementSource, parent_ref: Placement
 	node.name = str(id)  # deterministic name -> stable paths across peers
 	var parent := _resolve_parent(parent_ref)
 	parent.add_child(node)
-	_entries[id] = { "node": node, "source": source, "parent_ref": parent_ref }
+	_entries[id] = NodePlacement.new(id, node, source, parent_ref)
 
 func _apply_reparent(id: StringName, parent_ref: PlacementRef) -> void:
-	var e = _entries.get(id)
+	var e: NodePlacement = _entries.get(id)
 	if not e: return
-	var node: Node = e["node"]
+	var node: Node = e.node
 	var parent := _resolve_parent(parent_ref)
-	e["parent_ref"] = parent_ref
+	e.parent_ref = parent_ref
 	if parent and node.get_parent() != parent:
 		node.reparent(parent, true)  # keep_global_transform
 
 func _apply_despawn(id: StringName) -> void:
-	var e = _entries.get(id)
+	var e: NodePlacement = _entries.get(id)
 	if not e: return
-	if is_instance_valid(e["node"]):
-		e["node"].queue_free()
+	if is_instance_valid(e.node):
+		e.node.queue_free()
 	_entries.erase(id)
 
 func _ready() -> void:
@@ -120,7 +120,7 @@ func adopt(node: Node, parent_ref: PlacementRef) -> StringName:
 	var id := _generate_id()
 	var adopt_path := get_world_path(node)
 	var source := PlacementSource.adopt(adopt_path)
-	_entries[id] = { "node": node, "source": source, "parent_ref": parent_ref }
+	_entries[id] = NodePlacement.new(id, node, source, parent_ref)
 	_apply_reparent(id, parent_ref)
 	_remote_adopt.rpc(id, adopt_path, parent_ref.to_dict())
 	return id
@@ -140,7 +140,7 @@ func despawn(id: StringName) -> void:
 func _apply_adopt(id: StringName, adopt_path: NodePath, parent_ref: PlacementRef) -> void:
 	var node := world_root.get_node_or_null(adopt_path)
 	if not node: return
-	_entries[id] = { "node": node, "source": PlacementSource.adopt(adopt_path), "parent_ref": parent_ref }
+	_entries[id] = NodePlacement.new(id, node, PlacementSource.adopt(adopt_path), parent_ref)
 	_apply_reparent(id, parent_ref)
 
 # ---- RPCs (server -> peers). Refs arrive as dicts; rebuild the objects. ----
@@ -170,8 +170,7 @@ func _on_peer_connected(peer_id: int) -> void:
 func _build_snapshot() -> Array:
 	var out: Array = []
 	for id in _topological_order():
-		var e = _entries[id]
-		out.append({ "id": id, "source": e["source"].to_dict(), "parent_ref": e["parent_ref"].to_dict() })
+		out.append(_entries[id].to_dict())
 	return out
 
 @rpc("authority", "call_remote", "reliable")
@@ -194,7 +193,7 @@ func _topological_order() -> Array:
 		var progress := false
 		var still: Array = []
 		for id in pending:
-			var parent_ref: PlacementRef = _entries[id]["parent_ref"]
+			var parent_ref := _entries[id].parent_ref
 			if parent_ref.is_world() or placed.has(parent_ref.anchor):
 				result.append(id); placed[id] = true; progress = true
 			else:
