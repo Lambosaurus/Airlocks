@@ -1,17 +1,25 @@
 extends Node3D
 
 const PLAYER_SCENE = preload("res://actors/player.tscn")
+const HAND_CAMERA_SCENE = preload("res://items/scenes/hand_camera.tscn")
 
 func _ready():
 	SpawnHandler.set_global_spawn_space($EntitySpace)
-	
+
 	if multiplayer.is_server():
 		NetworkService.player_connected.connect(add_player)
 		NetworkService.player_disconnected.connect(remove_player)
-		
+
 		call_deferred("add_player", 1)
-		
+		# Spawn networked items at runtime so the MultiplayerSpawner tracks them.
+		# Statically-placed items are not spawner-managed, so freeing them on
+		# pickup does not replicate and the client keeps a duplicate.
+		call_deferred("_spawn_scene_items")
+
 	_configure_test_devices()
+
+func _spawn_scene_items():
+	SpawnHandler.spawn(HAND_CAMERA_SCENE, Vector3(0, 0.7, -1))
 	
 @onready var router := $DeviceRouter as DeviceRouter
 @onready var display_unit := $NetworkedDisplayUnit as NetworkedDisplayUnit
