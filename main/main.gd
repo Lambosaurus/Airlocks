@@ -20,7 +20,8 @@ func _ready():
 	_configure_test_devices()
 
 func _spawn_scene_items():
-	SpawnHandler.spawn(HAND_CAMERA_SCENE, Vector3(0, 0.7, -1))
+	var id := NetworkPlacement.spawn(HAND_CAMERA_SCENE.resource_path, NetworkPlacement.make_world_ref())
+	NetworkPlacement.node_of(id).global_position = Vector3(0, 0.7, -1)
 	
 @onready var router := $DeviceRouter as DeviceRouter
 @onready var display_unit := $NetworkedDisplayUnit as NetworkedDisplayUnit

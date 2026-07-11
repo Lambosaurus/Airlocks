@@ -106,10 +106,6 @@ shape = SubResource("ConcavePolygonShape3D_4hihk")
 _spawnable_scenes = PackedStringArray("uid://d10dh4m7kg8qu")
 spawn_path = NodePath("../EntitySpace")
 
-[node name="Spawner" parent="." unique_id=1303491388 instance=ExtResource("3_4dugh")]
-spawn_path = NodePath("../EntitySpace")
-preload_paths = Array[String](["res://items/scenes"])
-
 [node name="EntitySpace" type="Node3D" parent="." unique_id=157444669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1303172, 0)
 
