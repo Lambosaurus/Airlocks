@@ -2,6 +2,10 @@ extends TestCase
 
 const MeleeScript := preload("res://items/behaviors/melee_behavior.gd")
 const SelfScript := preload("res://items/behaviors/self_behavior.gd")
+const GrabScript := preload("res://items/behaviors/grab_behavior.gd")
+const RangedScript := preload("res://items/behaviors/ranged_behavior.gd")
+const ItemScript := preload("res://items/scenes/item.gd")
+const SlotScript := preload("res://items/slots/slot.gd")
 const HealthScript := preload("res://actors/health.gd")
 
 func _target_with_health(max_hp: float) -> Node:
@@ -70,3 +74,31 @@ func test_self_heals_user() -> void:
 	a.execute()
 	eq(health.current, 7.0, "self execute heals the user")
 	user.free()
+
+func test_grab_null_when_target_not_item() -> void:
+	var b: GrabBehavior = GrabScript.new()
+	var ctx := UseContext.new()
+	ctx.target = Node.new()
+	ctx.hand = SlotScript.new()
+	check(b.resolve(ctx) == null, "grab is null when target is not an item")
+	ctx.target.free(); ctx.hand.free()
+
+func test_grab_resolves_for_free_item() -> void:
+	var b: GrabBehavior = GrabScript.new()
+	var item = ItemScript.new()
+	var hand = SlotScript.new()
+	var ctx := UseContext.new()
+	ctx.target = item
+	ctx.hand = hand
+	var a := b.resolve(ctx)
+	check(a != null, "grab resolves for a free item")
+	eq(a.label, "Grab", "grab label")
+	item.free(); hand.free()
+
+func test_ranged_resolves_without_target() -> void:
+	var b: RangedBehavior = RangedScript.new()
+	b.interaction = Strike.new()
+	b.verb = "Fire"
+	var a := b.resolve(UseContext.new())
+	check(a != null, "ranged resolves regardless of target")
+	eq(a.label, "Fire", "ranged names its own action")
