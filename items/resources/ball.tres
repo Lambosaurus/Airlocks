@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemType" format=3 uid="uid://hslggh3j1fh5"]
 
 [ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="1_dv7n6"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://items/behaviors/use_behavior.gd" id="2_81eba"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_pxpuq"]
 radius = 0.1

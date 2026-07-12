@@ -35,7 +35,7 @@ func _process(_delta):
 		current_point = null
 
 # Outline `collider` if it exposes a `mesh` (GeometryInstance3D), clearing any
-# previously outlined mesh. Driven by the player from the resolved affordance,
+# previously outlined mesh. Driven by the player from the resolved action,
 # replacing the old collision-layer-9 rule.
 func set_outline(collider: Node) -> void:
 	var mesh: GeometryInstance3D = collider.get("mesh") if collider else null

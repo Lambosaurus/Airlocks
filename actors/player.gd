@@ -64,14 +64,14 @@ func _update_aim_feedback() -> void:
 	var hand: Slot = $BodySlots/RightHand
 	var target: PhysicsBody3D = pointer.get_valid_collider()
 	var behavior := behavior_for(_current_verb(), hand.assigned)
-	var affordance: Affordance = null
+	var action: Action = null
 	if behavior:
-		affordance = behavior.resolve(_build_context(hand, target))
+		action = behavior.resolve(_build_context(hand, target))
 	# Outline only when there is a physical target (self/toggle actions have none).
-	pointer.set_outline(target if affordance and target else null)
+	pointer.set_outline(target if action and target else null)
 	if action_tooltip:
-		if affordance:
-			action_tooltip.show_action(affordance.label, target, pointer.current_point)
+		if action:
+			action_tooltip.show_action(action.label, target, pointer.current_point)
 		else:
 			action_tooltip.hide_action()
 
@@ -145,9 +145,9 @@ func perform_use(hand: Slot, target: PhysicsBody3D, aim_point: Vector3, verb: St
 	ctx.implement = hand.assigned
 	ctx.target = target
 	ctx.aim_point = aim_point
-	var affordance := behavior.resolve(ctx)
-	if affordance:
-		affordance.execute()
+	var action := behavior.resolve(ctx)
+	if action:
+		action.execute()
 
 func drop(hand: Slot):
 	var item = hand.assigned

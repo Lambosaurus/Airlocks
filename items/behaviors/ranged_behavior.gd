@@ -7,10 +7,10 @@ extends UseBehavior
 @export var interaction: Interaction
 @export var verb: String = "Fire"
 
-func resolve(_ctx: UseContext) -> Affordance:
+func resolve(_ctx: UseContext) -> Action:
 	if not interaction:
 		return null
-	return Affordance.new(verb, func() -> void: _fire())
+	return Action.new(verb, func() -> void: _fire())
 
 func _fire() -> void:
 	push_warning("RangedBehavior fired (projectile not yet implemented)")

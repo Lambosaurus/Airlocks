@@ -39,7 +39,7 @@ func test_melee_label_from_target() -> void:
 	var target := _target_with_health(10.0)
 	var ctx := UseContext.new(); ctx.target = target
 	var a := b.resolve(ctx)
-	check(a != null, "melee resolves to an affordance")
+	check(a != null, "melee resolves to an action")
 	eq(a.label, "Hit", "label comes from the target receiver")
 	target.free()
 

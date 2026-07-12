@@ -10,9 +10,9 @@ func test_heal_carries_amount() -> void:
 	h.amount = 2.5
 	eq(h.amount, 2.5, "heal stores amount")
 
-func test_affordance_execute_runs_action() -> void:
+func test_action_execute_runs_closure() -> void:
 	var flag := [false]
-	var a := Affordance.new("Do it", func() -> void: flag[0] = true)
-	eq(a.label, "Do it", "affordance keeps its label")
+	var a := Action.new("Do it", func() -> void: flag[0] = true)
+	eq(a.label, "Do it", "action keeps its label")
 	a.execute()
-	check(flag[0], "execute invokes the action")
+	check(flag[0], "execute invokes the closure")

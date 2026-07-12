@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://d10dh4m7kg8qu"]
 
 [ext_resource type="Script" uid="uid://c0doombusc70q" path="res://actors/player.gd" id="1_niuxy"]
+[ext_resource type="Resource" uid="uid://d1wnkyjdf07k6" path="res://actors/resources/player_actor_type.tres" id="2_33vod"]
 [ext_resource type="Script" uid="uid://k6h7e7e7oaqc" path="res://actors/pointer.gd" id="3_1yqc4"]
 [ext_resource type="Shader" uid="uid://dw11cul7vgt8m" path="res://shaders/outline.gdshader" id="3_esgq3"]
 [ext_resource type="PackedScene" uid="uid://disgnpqrbrrfj" path="res://items/slots/slot.tscn" id="3_kjkj0"]
+[ext_resource type="Script" uid="uid://cg8a534a7rkpx" path="res://actors/health.gd" id="5_kjkj0"]
+[ext_resource type="PackedScene" uid="uid://cn2iw8kvgiete" path="res://ui/action_tooltip.tscn" id="6_tue77"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_l657f"]
 
@@ -159,6 +162,7 @@ _data = {
 collision_layer = 2
 collision_mask = 259
 script = ExtResource("1_niuxy")
+actor_type = ExtResource("2_33vod")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=516017047]
 mesh = SubResource("CapsuleMesh_l657f")
@@ -253,3 +257,9 @@ mouse_filter = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=342086458]
 libraries/ = SubResource("AnimationLibrary_33vod")
+
+[node name="Health" type="Node3D" parent="." unique_id=709957230]
+script = ExtResource("5_kjkj0")
+max_health = 100.0
+
+[node name="ActionTooltip" parent="." unique_id=1381880428 instance=ExtResource("6_tue77")]

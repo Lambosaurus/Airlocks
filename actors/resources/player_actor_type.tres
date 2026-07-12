@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ActorType" format=3 uid="uid://d1wnkyjdf07k6"]
+
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://items/behaviors/use_behavior.gd" id="1_koevb"]
+[ext_resource type="Script" uid="uid://70km2hpbarup" path="res://items/behaviors/grab_behavior.gd" id="2_5xrno"]
+[ext_resource type="Script" uid="uid://dbdm3ebb7hffr" path="res://actors/actor_type.gd" id="2_7jc1k"]
+[ext_resource type="Script" uid="uid://c1mxkw7igc4ug" path="res://items/behaviors/strength_melee_behavior.gd" id="3_va2th"]
+
+[sub_resource type="Resource" id="Resource_5xrno"]
+script = ExtResource("2_5xrno")
+metadata/_custom_type_script = "uid://70km2hpbarup"
+
+[sub_resource type="Resource" id="Resource_va2th"]
+script = ExtResource("3_va2th")
+metadata/_custom_type_script = "uid://c1mxkw7igc4ug"
+
+[resource]
+script = ExtResource("2_7jc1k")
+default_behaviors = Dictionary[StringName, ExtResource("1_koevb")]({
+&"melee": SubResource("Resource_va2th"),
+&"use": SubResource("Resource_5xrno")
+})
+metadata/_custom_type_script = "uid://dbdm3ebb7hffr"

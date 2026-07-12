@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://t3eqhblyef1e"]
+
+[ext_resource type="Script" uid="uid://7yde2kyr0t8l" path="res://items/scenes/item.gd" id="1_86otb"]
+[ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="2_d6di2"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://items/behaviors/use_behavior.gd" id="3_mblb8"]
+[ext_resource type="Script" uid="uid://bv0g27mxqbp2b" path="res://items/interactions/heal.gd" id="4_xrjn3"]
+[ext_resource type="Script" uid="uid://b568skebqoyfp" path="res://items/behaviors/self_behavior.gd" id="5_4ur33"]
+
+[sub_resource type="Resource" id="Resource_0tma2"]
+script = ExtResource("4_xrjn3")
+amount = 20.0
+metadata/_custom_type_script = "uid://bv0g27mxqbp2b"
+
+[sub_resource type="Resource" id="Resource_g13fy"]
+script = ExtResource("5_4ur33")
+interaction = SubResource("Resource_0tma2")
+verb = "Heal"
+metadata/_custom_type_script = "uid://b568skebqoyfp"
+
+[sub_resource type="Resource" id="Resource_aeqg5"]
+script = ExtResource("2_d6di2")
+mass = 0.1
+use_behaviors = Dictionary[StringName, ExtResource("3_mblb8")]({
+&"use": SubResource("Resource_g13fy")
+})
+metadata/_custom_type_script = "uid://ct72gq2jagynw"
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_566sr"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_566sr"]
+height = 0.1
+radius = 0.01
+
+[node name="Item" type="RigidBody3D" unique_id=1245459316]
+collision_layer = 256
+collision_mask = 259
+mass = 0.1
+script = ExtResource("1_86otb")
+item_type = SubResource("Resource_aeqg5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=266320653]
+mesh = SubResource("CylinderMesh_566sr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1710420327]
+shape = SubResource("CylinderShape3D_566sr")
