@@ -1,6 +1,7 @@
 extends TestCase
 
 const MeleeScript := preload("res://items/behaviors/melee_behavior.gd")
+const SelfScript := preload("res://items/behaviors/self_behavior.gd")
 const HealthScript := preload("res://actors/health.gd")
 
 func _target_with_health(max_hp: float) -> Node:
@@ -46,3 +47,26 @@ func test_melee_execute_applies_strike() -> void:
 	b.resolve(ctx).execute()
 	eq(health.current, 8.0, "execute applies the strike to the target")
 	target.free()
+
+func test_self_null_without_user_receiver() -> void:
+	var b: SelfBehavior = SelfScript.new()
+	b.interaction = Heal.new()
+	var ctx := UseContext.new()
+	ctx.user = Node.new()
+	check(b.resolve(ctx) == null, "self is null when user has no receiver")
+	ctx.user.free()
+
+func test_self_heals_user() -> void:
+	var b: SelfBehavior = SelfScript.new()
+	var heal := Heal.new(); heal.amount = 3.0
+	b.interaction = heal
+	b.verb = "Heal"
+	var user := _target_with_health(10.0)
+	var health: Health = user.get_child(0)
+	health.current = 4.0
+	var ctx := UseContext.new(); ctx.user = user
+	var a := b.resolve(ctx)
+	eq(a.label, "Heal", "self behavior names its own action")
+	a.execute()
+	eq(health.current, 7.0, "self execute heals the user")
+	user.free()
