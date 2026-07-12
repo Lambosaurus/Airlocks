@@ -17,6 +17,34 @@ func _ready() -> void:
 	if health:
 		health.died.connect(_on_died)
 
+# The authority simulates the actor; non-authority peers display its synced
+# transform. Player owns itself (client-authoritative); server-driven actors
+# (NPCs) are authored server-authoritative.
+func _physics_process(_delta: float) -> void:
+	if not is_multiplayer_authority():
+		return
+	apply_gravity()
+	move_and_slide()
+
+# Pull the actor toward the floor. Subclasses with their own movement should
+# call this before move_and_slide() rather than duplicating it.
+func apply_gravity() -> void:
+	if not is_on_floor():
+		velocity += Vector3.DOWN * gravity
+
+# Server-authoritative actors (NPCs) call this to replicate their transform to
+# clients. Player skips it — it carries its own client-authoritative synchronizer.
+func init_position_sync() -> void:
+	if not multiplayer or not multiplayer.has_multiplayer_peer():
+		return
+	var sync := MultiplayerSynchronizer.new()
+	sync.name = "MovementSynchronizer"
+	var config := SceneReplicationConfig.new()
+	config.add_property(^":position")
+	sync.replication_config = config
+	add_child(sync)
+	sync.set_multiplayer_authority(1)
+
 # Resolve the behavior for verb `key` given the item held in the acting hand
 # (item may be null for a bare hand): the item's override, else the actor default.
 func behavior_for(key: StringName, item: Item) -> UseBehavior:

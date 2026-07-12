@@ -171,6 +171,7 @@ func get_motion_input():
 
 
 func process_movement():
+	apply_gravity()
 	if is_on_floor():
 		var movement_direction = get_motion_input()
 		if movement_direction != Vector3.ZERO:
@@ -179,8 +180,6 @@ func process_movement():
 		else:
 			velocity.x = move_toward(velocity.x, 0, 3)
 			velocity.z = move_toward(velocity.z, 0, 3)
-	else:
-		velocity += Vector3.DOWN * gravity
 
 func handle_light_toggle():
 	if Input.is_action_just_pressed("light_toggle"):
