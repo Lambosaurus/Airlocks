@@ -12,6 +12,12 @@ var current_direction: Vector3
 
 var _outlined: GeometryInstance3D
 
+# current_collider, but null if it was freed since the raycast last ran (e.g. an
+# enemy we just killed). Consumers should read this, not the raw field, so a
+# stale reference can't reach get_children()/get() on a freed instance.
+func get_valid_collider() -> PhysicsBody3D:
+	return current_collider if is_instance_valid(current_collider) else null
+
 func _process(_delta):
 	if not is_multiplayer_authority(): return
 

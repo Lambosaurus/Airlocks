@@ -62,7 +62,7 @@ func _process(_delta):
 # to the outline and tooltip. One query, three consumers (see design doc).
 func _update_aim_feedback() -> void:
 	var hand: Slot = $BodySlots/RightHand
-	var target: PhysicsBody3D = pointer.current_collider
+	var target: PhysicsBody3D = pointer.get_valid_collider()
 	var behavior := behavior_for(_current_verb(), hand.assigned)
 	var affordance: Affordance = null
 	if behavior:
@@ -82,11 +82,11 @@ func _physics_process(_delta):
 
 func handle_input():
 	if Input.is_action_just_pressed("action_primary"):
-		var item := pointer.current_collider as PhysicsBody3D
+		var item: PhysicsBody3D = pointer.get_valid_collider()
 		activate_hand($BodySlots/RightHand, item)
 
 	if Input.is_action_just_pressed("action_secondary"):
-		var item := pointer.current_collider as PhysicsBody3D
+		var item: PhysicsBody3D = pointer.get_valid_collider()
 		activate_hand($BodySlots/LeftHand, item)
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():

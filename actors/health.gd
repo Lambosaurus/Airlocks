@@ -8,6 +8,7 @@ signal died
 
 @export var max_health: float = 10.0
 var current: float = 0.0
+var _dead: bool = false
 
 func _ready() -> void:
 	if current == 0.0:
@@ -29,7 +30,10 @@ func receive(interaction: Interaction, _ctx: UseContext) -> void:
 
 func _set_current(value: float) -> void:
 	current = clampf(value, 0.0, max_health)
-	if current <= 0.0:
+	# Fire death once, so a target hit again in its dying frame doesn't re-run
+	# death handling (a second die.rpc()/queue_free on a node already freeing).
+	if current <= 0.0 and not _dead:
+		_dead = true
 		died.emit()
 
 func _init_synchronizer() -> void:
