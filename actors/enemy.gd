@@ -1,0 +1,14 @@
+class_name Enemy
+extends Actor
+
+# A stationary target: takes damage via its Health child and dies. No AI yet.
+# The enemy is instanced identically on all peers, so die.rpc() (call_local)
+# frees it everywhere when the server-side death fires.
+@export var mesh: GeometryInstance3D
+
+func _on_died() -> void:
+	die.rpc()
+
+@rpc("call_local", "reliable")
+func die() -> void:
+	queue_free()
