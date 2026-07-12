@@ -6,6 +6,7 @@ const SUITES: Array[Script] = [
 	preload("res://tests/test_smoke.gd"),
 	preload("res://tests/test_interactions.gd"),
 	preload("res://tests/test_receiver.gd"),
+	preload("res://tests/test_health.gd"),
 ]
 
 func _initialize() -> void:
