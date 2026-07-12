@@ -4,6 +4,7 @@ extends SceneTree
 # Add each new suite script to SUITES.
 const SUITES: Array[Script] = [
 	preload("res://tests/test_smoke.gd"),
+	preload("res://tests/test_interactions.gd"),
 ]
 
 func _initialize() -> void:
