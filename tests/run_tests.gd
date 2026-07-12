@@ -5,6 +5,7 @@ extends SceneTree
 const SUITES: Array[Script] = [
 	preload("res://tests/test_smoke.gd"),
 	preload("res://tests/test_interactions.gd"),
+	preload("res://tests/test_receiver.gd"),
 ]
 
 func _initialize() -> void:
