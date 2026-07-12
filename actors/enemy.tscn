@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bnsldak37302q" path="res://actors/enemy.gd" id="1_ho334"]
 [ext_resource type="Script" uid="uid://dbdm3ebb7hffr" path="res://actors/actor_type.gd" id="2_8yred"]
-[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://items/behaviors/use_behavior.gd" id="2_34jws"]
-[ext_resource type="Script" uid="uid://cg8a534a7rkpx" path="res://actors/health.gd" id="2_c6xed"]
+[ext_resource type="Script" uid="uid://bvaly4ohhts8i" path="res://interactables/interactable.gd" id="3_intbl"]
+[ext_resource type="Script" uid="uid://btek5s0c6yjab" path="res://items/interactions/aspect.gd" id="4_aspct"]
+[ext_resource type="Script" uid="uid://beuggurw50cmc" path="res://actors/health_aspect.gd" id="5_hlth"]
 
 [sub_resource type="Resource" id="Resource_c6xed"]
 script = ExtResource("2_8yred")
@@ -14,6 +15,13 @@ size = Vector3(0.5, 1.5, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ho334"]
 size = Vector3(0.5, 1.5, 0.5)
+
+[sub_resource type="Resource" id="Resource_health"]
+resource_local_to_scene = true
+script = ExtResource("5_hlth")
+max_health = 5.0
+current = 5.0
+metadata/_custom_type_script = "uid://beuggurw50cmc"
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1317065216 node_paths=PackedStringArray("mesh")]
 collision_layer = 257
@@ -28,5 +36,7 @@ mesh = SubResource("BoxMesh_l657f")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1085688420]
 shape = SubResource("BoxShape3D_ho334")
 
-[node name="Health" type="Node3D" parent="." unique_id=296930715]
-script = ExtResource("2_c6xed")
+[node name="Interactable" type="Node" parent="." unique_id=1085688421]
+script = ExtResource("3_intbl")
+aspects = Array[ExtResource("4_aspct")]([SubResource("Resource_health")])
+metadata/_custom_type_script = "uid://bvaly4ohhts8i"

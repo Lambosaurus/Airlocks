@@ -5,7 +5,9 @@
 [ext_resource type="Script" uid="uid://k6h7e7e7oaqc" path="res://actors/pointer.gd" id="3_1yqc4"]
 [ext_resource type="Shader" uid="uid://dw11cul7vgt8m" path="res://shaders/outline.gdshader" id="3_esgq3"]
 [ext_resource type="PackedScene" uid="uid://disgnpqrbrrfj" path="res://items/slots/slot.tscn" id="3_kjkj0"]
-[ext_resource type="Script" uid="uid://cg8a534a7rkpx" path="res://actors/health.gd" id="5_kjkj0"]
+[ext_resource type="Script" uid="uid://bvaly4ohhts8i" path="res://interactables/interactable.gd" id="5_intbl"]
+[ext_resource type="Script" uid="uid://btek5s0c6yjab" path="res://items/interactions/aspect.gd" id="5_aspct"]
+[ext_resource type="Script" uid="uid://beuggurw50cmc" path="res://actors/health_aspect.gd" id="5_hlth"]
 [ext_resource type="PackedScene" uid="uid://cn2iw8kvgiete" path="res://ui/action_tooltip.tscn" id="6_tue77"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_l657f"]
@@ -158,6 +160,13 @@ _data = {
 &"right_hand_action": SubResource("Animation_tue77")
 }
 
+[sub_resource type="Resource" id="Resource_health"]
+resource_local_to_scene = true
+script = ExtResource("5_hlth")
+max_health = 100.0
+current = 100.0
+metadata/_custom_type_script = "uid://beuggurw50cmc"
+
 [node name="Player" type="CharacterBody3D" unique_id=1862728620]
 collision_layer = 2
 collision_mask = 259
@@ -258,8 +267,9 @@ mouse_filter = 2
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=342086458]
 libraries/ = SubResource("AnimationLibrary_33vod")
 
-[node name="Health" type="Node3D" parent="." unique_id=709957230]
-script = ExtResource("5_kjkj0")
-max_health = 100.0
+[node name="Interactable" type="Node" parent="." unique_id=709957230]
+script = ExtResource("5_intbl")
+aspects = Array[ExtResource("5_aspct")]([SubResource("Resource_health")])
+metadata/_custom_type_script = "uid://bvaly4ohhts8i"
 
 [node name="ActionTooltip" parent="." unique_id=1381880428 instance=ExtResource("6_tue77")]
