@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cn2iw8kvgiete"]
+
+[ext_resource type="Script" uid="uid://drrpnhru7exym" path="res://ui/action_tooltip.gd" id="1_vk1ft"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l657f"]
+font_size = 12
+
+[node name="ActionTooltip" type="CanvasLayer" unique_id=1381880428]
+script = ExtResource("1_vk1ft")
+
+[node name="Label" type="Label" parent="." unique_id=830326764]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_l657f")
