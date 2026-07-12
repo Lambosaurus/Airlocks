@@ -1,16 +1,21 @@
 class_name MeleeBehavior
 extends UseBehavior
 
-# Delivers `interaction` to the aimed-at target, if that target can receive it.
+# Delivers an interaction to the aimed-at target, if that target can receive it.
 @export var interaction: Interaction
 
 func resolve(ctx: UseContext) -> Affordance:
-	if not ctx.target or not interaction:
+	var effect := _interaction_for(ctx)
+	if not ctx.target or not effect:
 		return null
-	var receiver := Receiver.find_for(ctx.target, interaction)
+	var receiver := Receiver.find_for(ctx.target, effect)
 	if not receiver:
 		return null
-	var effect := interaction
 	return Affordance.new(
-		receiver.preview(interaction),
+		receiver.preview(effect),
 		func() -> void: receiver.receive(effect, ctx))
+
+# The interaction to deliver. Base returns the authored `interaction`; subclasses
+# override to compute it from context (e.g. strength-scaled melee).
+func _interaction_for(_ctx: UseContext) -> Interaction:
+	return interaction

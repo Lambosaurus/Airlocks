@@ -10,9 +10,9 @@ extends Resource
 @export var shape: Shape3D
 
 @export_group("Behavior")
-## Ordered use behaviors. Primary use runs use_behaviors[0]; more are reserved
-## for alternate-use later.
-@export var use_behaviors: Array[UseBehavior] = []
+## Behaviors keyed by verb (&"use", &"melee", ...). A key here overrides the
+## actor's default for that verb; unlisted verbs fall through to the actor default.
+@export var use_behaviors: Dictionary[StringName, UseBehavior] = {}
 
 func initialize(item: Item):
 	if mesh:

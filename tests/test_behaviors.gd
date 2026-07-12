@@ -4,6 +4,8 @@ const MeleeScript := preload("res://items/behaviors/melee_behavior.gd")
 const SelfScript := preload("res://items/behaviors/self_behavior.gd")
 const GrabScript := preload("res://items/behaviors/grab_behavior.gd")
 const RangedScript := preload("res://items/behaviors/ranged_behavior.gd")
+const StrengthMeleeScript := preload("res://items/behaviors/strength_melee_behavior.gd")
+const ActorScript := preload("res://actors/actor.gd")
 const ItemScript := preload("res://items/scenes/item.gd")
 const SlotScript := preload("res://items/slots/slot.gd")
 const HealthScript := preload("res://actors/health.gd")
@@ -94,6 +96,52 @@ func test_grab_resolves_for_free_item() -> void:
 	check(a != null, "grab resolves for a free item")
 	eq(a.label, "Grab", "grab label")
 	item.free(); hand.free()
+
+func test_grab_null_when_hand_occupied() -> void:
+	var b: GrabBehavior = GrabScript.new()
+	var item = ItemScript.new()
+	var held = ItemScript.new()
+	var hand = SlotScript.new()
+	hand.assigned = held
+	var ctx := UseContext.new()
+	ctx.target = item
+	ctx.hand = hand
+	check(b.resolve(ctx) == null, "grab is null when the hand already holds something")
+	item.free(); held.free(); hand.free()
+
+func test_strength_melee_scales_damage() -> void:
+	var b: StrengthMeleeBehavior = StrengthMeleeScript.new()
+	var user: Actor = ActorScript.new()
+	user.strength = 2.0
+	var implement := RigidBody3D.new()
+	implement.mass = 3.0
+	var target := _target_with_health(20.0)
+	var health: Health = target.get_child(0)
+	var ctx := UseContext.new()
+	ctx.user = user
+	ctx.implement = implement
+	ctx.target = target
+	var a := b.resolve(ctx)
+	check(a != null, "strength melee resolves against a damageable target")
+	eq(a.label, "Hit", "melee strike is labelled by the target")
+	a.execute()
+	eq(health.current, 14.0, "damage = mass * strength = 6")
+	user.free(); implement.free(); target.free()
+
+func test_strength_melee_unarmed_uses_fallback_mass() -> void:
+	var b: StrengthMeleeBehavior = StrengthMeleeScript.new()
+	b.unarmed_mass = 2.0
+	var user: Actor = ActorScript.new()
+	user.strength = 3.0
+	var target := _target_with_health(20.0)
+	var health: Health = target.get_child(0)
+	var ctx := UseContext.new()
+	ctx.user = user
+	ctx.implement = null
+	ctx.target = target
+	b.resolve(ctx).execute()
+	eq(health.current, 14.0, "unarmed damage = unarmed_mass * strength = 6")
+	user.free(); target.free()
 
 func test_ranged_resolves_without_target() -> void:
 	var b: RangedBehavior = RangedScript.new()

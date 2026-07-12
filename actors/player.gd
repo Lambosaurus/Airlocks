@@ -20,7 +20,6 @@ const INPUT_MAP: Dictionary[String, Vector3] = {
 @onready var current_camera:
 	get(): return get_viewport().get_camera_3d()
 
-@export var strength = 1.0
 @export var gravity = 1
 
 @onready var pointer = $Head/Pointer
@@ -66,7 +65,7 @@ func _process(_delta):
 func _update_aim_feedback() -> void:
 	var hand: Slot = $BodySlots/RightHand
 	var target: PhysicsBody3D = pointer.current_collider
-	var behavior := _active_behavior(hand)
+	var behavior := behavior_for(_current_verb(), hand.assigned)
 	var affordance: Affordance = null
 	if behavior:
 		affordance = behavior.resolve(_build_context(hand, target))
@@ -112,23 +111,19 @@ func activate_hand(hand: Slot, target: PhysicsBody3D) -> void:
 		$AnimationPlayer.play(hand_animation_map[hand])
 		NetworkService.server_action(self, throw, hand)
 		return
-	var behavior := _active_behavior(hand)
+	var verb := _current_verb()
+	var behavior := behavior_for(verb, hand.assigned)
 	if not behavior:
 		return
 	var ctx := _build_context(hand, target)
 	if behavior.resolve(ctx) == null:
 		return  # no action available in this context
-	NetworkService.server_action(self, perform_use, hand, target, ctx.aim_point)
+	NetworkService.server_action(self, perform_use, hand, target, ctx.aim_point, verb)
 
-# The behavior driving this hand: the held item's primary behavior, or the
-# actor's bare-hand natural behavior when the hand is empty.
-func _active_behavior(hand: Slot) -> UseBehavior:
-	if hand.assigned:
-		var type := hand.assigned.item_type
-		if type and not type.use_behaviors.is_empty():
-			return type.use_behaviors[0]
-		return null
-	return actor_type.natural_behavior if actor_type else null
+# Which verb the current input modifiers select: melee while the modifier is
+# held, otherwise the item's plain use.
+func _current_verb() -> StringName:
+	return &"melee" if Input.is_action_pressed("melee") else &"use"
 
 func _build_context(hand: Slot, target: PhysicsBody3D) -> UseContext:
 	var ctx := UseContext.new()
@@ -140,10 +135,10 @@ func _build_context(hand: Slot, target: PhysicsBody3D) -> UseContext:
 	return ctx
 
 # Server-side: re-resolve authoritatively and apply the effect.
-func perform_use(hand: Slot, target: PhysicsBody3D, aim_point: Vector3) -> void:
+func perform_use(hand: Slot, target: PhysicsBody3D, aim_point: Vector3, verb: StringName) -> void:
 	if not multiplayer.is_server():
 		return
-	var behavior := _active_behavior(hand)
+	var behavior := behavior_for(verb, hand.assigned)
 	if not behavior:
 		return
 	var ctx := UseContext.new()
@@ -226,4 +221,3 @@ func _input(event: InputEvent) -> void:
 		current_camera.rotate_x(-event.relative.y * camera_mouse_sensitivity)
 		current_camera.rotation.x = clamp(current_camera.rotation.x, camera_min_pitch, camera_max_pitch)
 		$BodySlots.rotation = current_camera.rotation
-

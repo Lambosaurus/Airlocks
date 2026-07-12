@@ -8,4 +8,6 @@ func resolve(ctx: UseContext) -> Affordance:
 	if not item or item.held or not ctx.hand:
 		return null
 	var hand := ctx.hand as Slot
+	if hand.assigned:
+		return null  # need a free hand to receive the item
 	return Affordance.new("Grab", func() -> void: hand.add_to_slot(item))
