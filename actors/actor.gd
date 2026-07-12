@@ -7,6 +7,8 @@ extends CharacterBody3D
 @export var actor_type: ActorType
 ## Scales melee damage (and throw): heavier implement * stronger actor hits harder.
 @export var strength: float = 1.0
+## Downward acceleration applied by an actor's movement logic.
+@export var gravity: float = 1.0
 @onready var health: Health = get_node_or_null("Health")
 
 func _ready() -> void:

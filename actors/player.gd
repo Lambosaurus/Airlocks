@@ -20,8 +20,6 @@ const INPUT_MAP: Dictionary[String, Vector3] = {
 @onready var current_camera:
 	get(): return get_viewport().get_camera_3d()
 
-@export var gravity = 1
-
 @onready var pointer = $Head/Pointer
 @onready var action_tooltip = $ActionTooltip
 @onready var facing:
