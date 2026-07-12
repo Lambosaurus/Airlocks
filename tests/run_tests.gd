@@ -5,8 +5,8 @@ extends SceneTree
 const SUITES: Array[Script] = [
 	preload("res://tests/test_smoke.gd"),
 	preload("res://tests/test_interactions.gd"),
-	preload("res://tests/test_receiver.gd"),
-	preload("res://tests/test_health.gd"),
+	preload("res://tests/test_interactable.gd"),
+	preload("res://tests/test_health_aspect.gd"),
 	preload("res://tests/test_behaviors.gd"),
 ]
 

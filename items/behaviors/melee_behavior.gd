@@ -6,14 +6,18 @@ extends UseBehavior
 
 func resolve(ctx: UseContext) -> Action:
 	var effect := _interaction_for(ctx)
-	if not ctx.target or not effect:
+	if not effect:
 		return null
-	var receiver := Receiver.find_for(ctx.target, effect)
-	if not receiver:
+	var interactable := Interactable.of(ctx.target)
+	if not interactable:
 		return null
+	var aspect := interactable.find(effect)
+	if not aspect:
+		return null
+	var host := ctx.target
 	return Action.new(
-		receiver.preview(effect),
-		func() -> void: receiver.receive(effect, ctx))
+		aspect.label(effect),
+		func() -> void: aspect.apply(effect, ctx, host))
 
 # The interaction to deliver. Base returns the authored `interaction`; subclasses
 # override to compute it from context (e.g. strength-scaled melee).

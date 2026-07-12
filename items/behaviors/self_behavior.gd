@@ -6,10 +6,14 @@ extends UseBehavior
 @export var verb: String = "Use"
 
 func resolve(ctx: UseContext) -> Action:
-	if not ctx.user or not interaction:
+	if not interaction:
 		return null
-	var receiver := Receiver.find_for(ctx.user, interaction)
-	if not receiver:
+	var interactable := Interactable.of(ctx.user)
+	if not interactable:
+		return null
+	var aspect := interactable.find(interaction)
+	if not aspect:
 		return null
 	var effect := interaction
-	return Action.new(verb, func() -> void: receiver.receive(effect, ctx))
+	var host := ctx.user
+	return Action.new(verb, func() -> void: aspect.apply(effect, ctx, host))

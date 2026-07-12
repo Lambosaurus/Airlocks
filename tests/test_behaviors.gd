@@ -8,15 +8,24 @@ const StrengthMeleeScript := preload("res://items/behaviors/strength_melee_behav
 const ActorScript := preload("res://actors/actor.gd")
 const ItemScript := preload("res://items/scenes/item.gd")
 const SlotScript := preload("res://items/slots/slot.gd")
-const HealthScript := preload("res://actors/health.gd")
+const InteractableScript := preload("res://interactables/interactable.gd")
+const HealthAspectScript := preload("res://actors/health_aspect.gd")
 
+# A body Node made damageable by an Interactable child carrying a HealthAspect.
+# Not added to a SceneTree, so index the aspects manually (no _ready fires).
 func _target_with_health(max_hp: float) -> Node:
 	var target := Node.new()
-	var health: Health = HealthScript.new()
+	var interactable = InteractableScript.new()
+	var health: HealthAspect = HealthAspectScript.new()
 	health.max_health = max_hp
 	health.current = max_hp
-	target.add_child(health)
+	interactable.aspects = [health] as Array[Aspect]
+	target.add_child(interactable)
+	interactable._index_aspects()
 	return target
+
+func _health_of(body: Node) -> HealthAspect:
+	return Interactable.of(body).aspect(&"health") as HealthAspect
 
 func test_melee_null_without_target() -> void:
 	var b: MeleeBehavior = MeleeScript.new()
@@ -29,7 +38,7 @@ func test_melee_null_when_target_cannot_receive() -> void:
 	b.interaction = Strike.new()
 	var ctx := UseContext.new()
 	ctx.target = Node.new()
-	check(b.resolve(ctx) == null, "melee is null when target has no receiver")
+	check(b.resolve(ctx) == null, "melee is null when target has no interactable")
 	ctx.target.free()
 
 func test_melee_label_from_target() -> void:
@@ -40,7 +49,7 @@ func test_melee_label_from_target() -> void:
 	var ctx := UseContext.new(); ctx.target = target
 	var a := b.resolve(ctx)
 	check(a != null, "melee resolves to an action")
-	eq(a.label, "Hit", "label comes from the target receiver")
+	eq(a.label, "Hit", "label comes from the target aspect")
 	target.free()
 
 func test_melee_execute_applies_strike() -> void:
@@ -48,7 +57,7 @@ func test_melee_execute_applies_strike() -> void:
 	var s := Strike.new(); s.damage = 2.0
 	b.interaction = s
 	var target := _target_with_health(10.0)
-	var health: Health = target.get_child(0)
+	var health := _health_of(target)
 	var ctx := UseContext.new(); ctx.target = target
 	b.resolve(ctx).execute()
 	eq(health.current, 8.0, "execute applies the strike to the target")
@@ -59,7 +68,7 @@ func test_self_null_without_user_receiver() -> void:
 	b.interaction = Heal.new()
 	var ctx := UseContext.new()
 	ctx.user = Node.new()
-	check(b.resolve(ctx) == null, "self is null when user has no receiver")
+	check(b.resolve(ctx) == null, "self is null when user has no interactable")
 	ctx.user.free()
 
 func test_self_heals_user() -> void:
@@ -68,7 +77,7 @@ func test_self_heals_user() -> void:
 	b.interaction = heal
 	b.verb = "Heal"
 	var user := _target_with_health(10.0)
-	var health: Health = user.get_child(0)
+	var health := _health_of(user)
 	health.current = 4.0
 	var ctx := UseContext.new(); ctx.user = user
 	var a := b.resolve(ctx)
@@ -116,7 +125,7 @@ func test_strength_melee_scales_damage() -> void:
 	var implement := RigidBody3D.new()
 	implement.mass = 3.0
 	var target := _target_with_health(20.0)
-	var health: Health = target.get_child(0)
+	var health := _health_of(target)
 	var ctx := UseContext.new()
 	ctx.user = user
 	ctx.implement = implement
@@ -134,7 +143,7 @@ func test_strength_melee_unarmed_uses_fallback_mass() -> void:
 	var user: Actor = ActorScript.new()
 	user.strength = 3.0
 	var target := _target_with_health(20.0)
-	var health: Health = target.get_child(0)
+	var health := _health_of(target)
 	var ctx := UseContext.new()
 	ctx.user = user
 	ctx.implement = null
