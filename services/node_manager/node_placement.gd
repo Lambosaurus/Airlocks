@@ -3,7 +3,8 @@ extends RefCounted
 
 # One managed node's record in the NodeManager registry: its id, the node itself,
 # how it came to exist (source), and where it currently hangs (parent_ref).
-# Internal state — only the wire form (to_dict, node omitted) crosses the network.
+# Internal server state only — NodeManager derives the compact wire form (see its
+# op codec); the node reference never crosses the network.
 
 var id: StringName
 var node: Node
@@ -15,8 +16,3 @@ func _init(id_: StringName, node_: Node, source_: PlacementSource, parent_ref_: 
 	node = node_
 	source = source_
 	parent_ref = parent_ref_
-
-# Snapshot wire form. node is omitted — the receiver rebuilds it from source
-# (spawn instantiates the scene, adopt finds the node by path).
-func to_dict() -> Dictionary:
-	return { "id": id, "source": source.to_dict(), "parent_ref": parent_ref.to_dict() }

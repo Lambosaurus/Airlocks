@@ -25,8 +25,8 @@ var _item_type: ItemType # private item variable to detach resource name sync
 @export_category("Properties")
 @export var held = false:
 	set(value):
-		freeze = value
 		held = value
+		_apply_freeze()
 		if value:
 			set_collision_layer_value(9, false)
 			# Held items are never outlined. Clear the highlight here so it runs on
@@ -45,6 +45,13 @@ var _item_type: ItemType # private item variable to detach resource name sync
 var _initialized = false
 var synchronizer: MultiplayerSynchronizer
 
+# The authority (server) simulates the body; every other peer just displays the
+# server's synced transform. Freeze it on non-authority peers so local physics
+# (gravity, accumulated velocity — velocity is never synced) can't fight the
+# per-frame position/rotation sync and cause jitter, even for resting items.
+func _apply_freeze():
+	freeze = held or not is_multiplayer_authority()
+
 func init_type():
 	if _initialized or not item_type: return
 
@@ -57,15 +64,16 @@ func init_synchronizer():
 	synchronizer = MultiplayerSynchronizer.new()
 	synchronizer.name = "ItemSynchronizer"
 
+	# position/rotation move continuously (synced every tick); held/activated change
+	# rarely (synced on change). The item type is spawn-once data carried in the
+	# NodeManager spawn payload, so it stays off the synchronizer entirely.
 	var replication_config = SceneReplicationConfig.new()
 	replication_config.add_property(^":position")
-	replication_config.add_property(^":held")
-	#replication_config.property_set_replication_mode(^":held", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
-	replication_config.add_property(^":_item_type_path")
-	#replication_config.property_set_replication_mode(^":_item_type_path", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 	replication_config.add_property(^":rotation")
+	replication_config.add_property(^":held")
+	replication_config.property_set_replication_mode(^":held", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 	replication_config.add_property(^":activated")
-	#replication_config.property_set_replication_mode(^":activated", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
+	replication_config.property_set_replication_mode(^":activated", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 
 	synchronizer.replication_config = replication_config
 	add_child(synchronizer)
@@ -73,6 +81,11 @@ func init_synchronizer():
 func _ready():
 	init_type()
 	init_synchronizer()
+	# Default freeze_mode (STATIC): a frozen body rigidly follows its parent's
+	# transform. KINEMATIC makes it an animated mover that derives velocity from
+	# transform deltas and sweeps collisions — which vibrates a held item, since it
+	# hangs under a client-authoritative hand whose transform arrives in network jumps.
+	_apply_freeze()
 
 @rpc("call_local", "any_peer")
 func activate():

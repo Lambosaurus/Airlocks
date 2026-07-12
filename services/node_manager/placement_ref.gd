@@ -2,8 +2,8 @@ class_name PlacementRef
 extends RefCounted
 
 # Points at a parent for a managed node: either the world root or another managed
-# node (by id), optionally descending a sub-path from there. A value object —
-# crosses the RPC boundary as a plain dict via to_dict/from_dict.
+# node (by id), optionally descending a sub-path from there. A value object used in
+# code; NodeManager encodes it compactly for the wire (see its op codec).
 
 const WORLD := &"__world__"
 
@@ -16,9 +16,3 @@ func _init(anchor_: StringName, sub_path_: NodePath = ^"") -> void:
 
 func is_world() -> bool:
 	return anchor == WORLD
-
-func to_dict() -> Dictionary:
-	return { "anchor": anchor, "sub_path": sub_path }
-
-static func from_dict(d: Dictionary) -> PlacementRef:
-	return PlacementRef.new(d["anchor"], d["sub_path"])

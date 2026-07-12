@@ -3,14 +3,22 @@ extends Node3D
 const PLAYER_SCENE = preload("res://actors/player.tscn")
 const GLOBAL_NETWORK = preload("res://devices/resources/global_network.tres")
 
+# Flip to true to log per-second network diagnostics (see tools/net_monitor.gd).
+const NET_DEBUG := false
+
 func _ready():
-	NodeManager.set_world_root($EntitySpace)
+	if NET_DEBUG:
+		add_child(load("res://tools/net_monitor.gd").new())
 
 	if multiplayer.is_server():
-		NetworkService.player_connected.connect(add_player)
 		NetworkService.player_disconnected.connect(remove_player)
+		# Spawn each peer's player only once that peer's world is loaded, so the
+		# PlayerSpawner has somewhere to replicate it. peer_loaded fires for the
+		# host synchronously inside set_world_root below, and for each client when
+		# it reports its snapshot applied — so connect before set_world_root.
+		NodeManager.peer_loaded.connect(add_player)
 
-		call_deferred("add_player", 1)
+	NodeManager.set_world_root($EntitySpace)
 
 	_configure_test_devices()
 	

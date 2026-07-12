@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 @export var speed = 10.0
 @export var jump_strength = 10
-		
+
 const INPUT_MAP: Dictionary[String, Vector3] = {
 	"left": Vector3.LEFT,
 	"right": Vector3.RIGHT,
@@ -19,7 +19,7 @@ const INPUT_MAP: Dictionary[String, Vector3] = {
 @onready var third_person_camera: Camera3D = $ThirdPersonCamera
 @onready var current_camera:
 	get(): return get_viewport().get_camera_3d()
-		
+
 @export var strength = 1.0
 @export var gravity = 1
 
@@ -58,35 +58,35 @@ func _process(_delta):
 		handle_light_toggle()
 		handle_input()
 		sync_outline_viewport()
-	
+
 func _physics_process(_delta):
 	if is_multiplayer_authority():
 		process_movement()
 		move_and_slide()
-  
+
 func handle_input():
 	if Input.is_action_just_pressed("action_primary"):
 		var item := pointer.current_collider as Item
 		activate_hand($BodySlots/RightHand, item)
-		
+
 	if Input.is_action_just_pressed("action_secondary"):
 		var item := pointer.current_collider as Item
 		activate_hand($BodySlots/LeftHand, item)
-		
+
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity += Vector3.UP * jump_strength
-			
+
 	if Input.is_action_just_pressed("camera_toggle"):
 		if head_camera.current:
 			third_person_camera.current = true
 		else: head_camera.current = true
-		
+
 	if Input.is_action_just_pressed("detach_cursor"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			
+
 func activate_hand(hand: Slot, target: Item):
 	var animation = hand_animation_map[hand]
 	if Input.is_action_pressed("throw"):
@@ -115,16 +115,16 @@ func throw(hand: Slot):
 	var item = drop(hand)
 	if item:
 		item.apply_impulse(throw_vector)
-	
+
 func get_motion_input():
 	var direction = Vector3.ZERO
 	for action in INPUT_MAP.keys():
 		if Input.is_action_pressed(action):
 			direction += INPUT_MAP[action]
-			
+
 	return (transform.basis * direction).normalized()
-			
-	
+
+
 func process_movement():
 	if is_on_floor():
 		var movement_direction = get_motion_input()
@@ -136,7 +136,7 @@ func process_movement():
 			velocity.z = move_toward(velocity.z, 0, 3)
 	else:
 		velocity += Vector3.DOWN * gravity
-	
+
 func handle_light_toggle():
 	if Input.is_action_just_pressed("light_toggle"):
 		$Head/SpotLight3D.visible = !$Head/SpotLight3D.visible
@@ -167,9 +167,9 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		# Rotate horizontally (Y-axis)
 		rotate_y(-event.relative.x * camera_mouse_sensitivity)
-		
+
 		# Rotate vertically (X-axis) and clamp it so the camera doesn't flip
 		current_camera.rotate_x(-event.relative.y * camera_mouse_sensitivity)
 		current_camera.rotation.x = clamp(current_camera.rotation.x, camera_min_pitch, camera_max_pitch)
 		$BodySlots.rotation = current_camera.rotation
-		
+

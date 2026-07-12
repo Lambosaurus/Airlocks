@@ -39,10 +39,12 @@ func spawn_items():
 func spawn_item():
 	if not multiplayer.is_server(): return
 
-	var id := NodeManager.spawn(item_scene.resource_path, NodeManager.get_world_ref())
+	# item_type rides the spawn payload (set on every peer before _ready), replacing
+	# the old always-synced _item_type_path property.
+	var spawn_data := { "_item_type_path": item_type.resource_path } if item_type else {}
+	var id := NodeManager.spawn(item_scene.resource_path, NodeManager.get_world_ref(), spawn_data)
 	var item := NodeManager.node_of(id) as Item
 	item.global_position = get_spawn_position()
-	item.item_type = item_type
 	item.init_type()
 
 	return item

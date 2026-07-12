@@ -145,7 +145,7 @@ mesh = ExtResource("4_c651c")
 shape = SubResource("ConcavePolygonShape3D_3wy1v")
 
 [node name="BallSpawner" parent="EntitySpace" unique_id=1509615509 node_paths=PackedStringArray("target") instance=ExtResource("3_3wy1v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7709801, -5.1867437)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7709801, 0.81325626)
 item_type = ExtResource("4_kfbq2")
 target = NodePath(".")
 amount = 10
