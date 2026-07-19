@@ -11,9 +11,11 @@
 [ext_resource type="PackedScene" uid="uid://cn2iw8kvgiete" path="res://ui/action_tooltip.tscn" id="6_tue77"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_l657f"]
+radius = 0.4
 height = 1.73
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l657f"]
+radius = 0.4
 height = 1.73
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_cp522"]

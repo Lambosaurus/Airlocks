@@ -1,24 +1,8 @@
 [gd_scene format=3 uid="uid://dplsum5wo58x3"]
 
 [ext_resource type="Script" uid="uid://b3xelqvmh5qqk" path="res://items/scenes/torch_item.gd" id="1_qdcfb"]
-[ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="2_8yb67"]
-[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="3_3e77o"]
+[ext_resource type="Resource" uid="uid://ck8xvv14t2c5u" path="res://items/resources/torch.tres" id="2_8yb67"]
 [ext_resource type="ArrayMesh" uid="uid://by8i4uhvelq1" path="res://items/meshes/torch_Cylinder.res" id="3_f1bb0"]
-[ext_resource type="Script" uid="uid://doemn4d1gauw2" path="res://interaction/behaviors/toggle_behavior.gd" id="4_f1bb0"]
-
-[sub_resource type="Resource" id="Resource_mg4bt"]
-script = ExtResource("4_f1bb0")
-on_label = "On"
-off_label = "Off"
-metadata/_custom_type_script = "uid://doemn4d1gauw2"
-
-[sub_resource type="Resource" id="Resource_yswlf"]
-script = ExtResource("2_8yb67")
-mass = 0.2
-use_behaviors = Dictionary[StringName, ExtResource("3_3e77o")]({
-&"use": SubResource("Resource_mg4bt")
-})
-metadata/_custom_type_script = "uid://ct72gq2jagynw"
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_63j8y"]
 points = PackedVector3Array(0.17855325, 0.50714284, 0.12137405, -0.20710228, 0.4785043, -0.04996083, -0.20710228, 0.4785043, 0.049920306, 0.10709952, -0.40714282, -0.04996083, 0.09278444, 0.50714284, -0.19282776, -0.04996083, -0.40714282, 0.10709952, -0.04996083, -0.40714282, -0.10714004, -0.04996083, 0.50714284, 0.20710231, -0.12141457, 0.50714284, -0.17855322, 0.049920306, -0.40714282, 0.10709952, 0.20710231, 0.4785043, -0.04996083, -0.10714004, -0.40714282, -0.04996083, 0.09278444, 0.4785043, 0.19282779, 0.10709952, -0.40714282, 0.049920306, -0.17855322, 0.50714284, 0.12137405, -0.10714004, -0.40714282, 0.049920306, 0.049920306, -0.40714282, -0.10714004, -0.04996083, 0.4785043, -0.20710228, 0.17855325, 0.4785043, -0.12141457, 0.20710231, 0.50714284, 0.049920306, -0.12141457, 0.4785043, 0.17855325, -0.17855322, 0.4785043, -0.12141457, 0.049920306, 0.4785043, 0.20710231, 0.049920306, 0.4785043, -0.20710228, 0.12137405, 0.4785043, 0.17855325, 0.12137405, 0.4785043, -0.17855322, -0.20710228, 0.50714284, -0.04996083, -0.04996083, 0.4785043, 0.20710231, 0.20710231, 0.4785043, 0.049920306, 0.17855325, 0.50714284, -0.12141457, 0.17855325, 0.4785043, 0.12137405, -0.17855322, 0.4785043, 0.12137405)
@@ -28,7 +12,7 @@ collision_layer = 256
 collision_mask = 259
 mass = 0.5
 script = ExtResource("1_qdcfb")
-item_type = SubResource("Resource_yswlf")
+item_type = ExtResource("2_8yb67")
 mesh = NodePath("MeshInstance3D")
 hold_point = NodePath("HoldPoint")
 metadata/_custom_type_script = "uid://7yde2kyr0t8l"
