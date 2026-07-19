@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cm78cbtqi3ve4"]
 
 [ext_resource type="Script" uid="uid://bhw3mo1ijb3ja" path="res://interactables/pipe.gd" id="1_qpr7j"]
-[ext_resource type="Script" uid="uid://bvaly4ohhts8i" path="res://interactables/interactable.gd" id="2_intbl"]
-[ext_resource type="Script" uid="uid://btek5s0c6yjab" path="res://items/interactions/aspect.gd" id="3_aspct"]
-[ext_resource type="Script" uid="uid://br8ioqutq13sh" path="res://interactables/wrench_aspect.gd" id="4_wrnch"]
+[ext_resource type="Script" uid="uid://bvaly4ohhts8i" path="res://interaction/interactable.gd" id="2_intbl"]
+[ext_resource type="Script" uid="uid://btek5s0c6yjab" path="res://interaction/aspects/aspect.gd" id="3_aspct"]
+[ext_resource type="Script" uid="uid://br8ioqutq13sh" path="res://interaction/aspects/wrench_aspect.gd" id="4_wrnch"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_l657f"]
 top_radius = 0.1

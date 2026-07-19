@@ -5,14 +5,16 @@
 [ext_resource type="Script" uid="uid://k6h7e7e7oaqc" path="res://actors/pointer.gd" id="3_1yqc4"]
 [ext_resource type="Shader" uid="uid://dw11cul7vgt8m" path="res://shaders/outline.gdshader" id="3_esgq3"]
 [ext_resource type="PackedScene" uid="uid://disgnpqrbrrfj" path="res://items/slots/slot.tscn" id="3_kjkj0"]
-[ext_resource type="Script" uid="uid://bvaly4ohhts8i" path="res://interactables/interactable.gd" id="5_intbl"]
-[ext_resource type="Script" uid="uid://btek5s0c6yjab" path="res://items/interactions/aspect.gd" id="5_aspct"]
-[ext_resource type="Script" uid="uid://beuggurw50cmc" path="res://actors/health_aspect.gd" id="5_hlth"]
+[ext_resource type="Script" uid="uid://btek5s0c6yjab" path="res://interaction/aspects/aspect.gd" id="5_aspct"]
+[ext_resource type="Script" uid="uid://beuggurw50cmc" path="res://interaction/aspects/health_aspect.gd" id="5_hlth"]
+[ext_resource type="Script" uid="uid://bvaly4ohhts8i" path="res://interaction/interactable.gd" id="5_intbl"]
 [ext_resource type="PackedScene" uid="uid://cn2iw8kvgiete" path="res://ui/action_tooltip.tscn" id="6_tue77"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_l657f"]
+height = 1.73
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l657f"]
+height = 1.73
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_cp522"]
 properties/0/path = NodePath(".:position")
@@ -270,6 +272,5 @@ libraries/ = SubResource("AnimationLibrary_33vod")
 [node name="Interactable" type="Node" parent="." unique_id=709957230]
 script = ExtResource("5_intbl")
 aspects = Array[ExtResource("5_aspct")]([SubResource("Resource_health")])
-metadata/_custom_type_script = "uid://bvaly4ohhts8i"
 
 [node name="ActionTooltip" parent="." unique_id=1381880428 instance=ExtResource("6_tue77")]
