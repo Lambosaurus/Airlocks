@@ -5,7 +5,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cpn64dqwljurm" path="res://devices/meshes/camera_Cylinder.res" id="2_lmp3j"]
 [ext_resource type="Script" uid="uid://bolpnnfgxy16k" path="res://items/device_item.gd" id="3_s4cxh"]
 [ext_resource type="Script" uid="uid://bau3ecgflptn" path="res://devices/display_feed.gd" id="4_disp"]
-[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://items/behaviors/use_behavior.gd" id="4_f0x2e"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="4_f0x2e"]
 
 [sub_resource type="Resource" id="Resource_75xne"]
 resource_local_to_scene = true

@@ -1,8 +1,8 @@
 extends TestCase
 
-const InteractableScript := preload("res://interactables/interactable.gd")
-const HealthAspectScript := preload("res://actors/health_aspect.gd")
-const WrenchAspectScript := preload("res://interactables/wrench_aspect.gd")
+const InteractableScript := preload("res://interaction/interactable.gd")
+const HealthAspectScript := preload("res://interaction/aspects/health_aspect.gd")
+const WrenchAspectScript := preload("res://interaction/aspects/wrench_aspect.gd")
 
 # Build a body Node with an Interactable child holding the given aspects. The
 # Interactable indexes on _ready, so add it to a tree-less parent and call

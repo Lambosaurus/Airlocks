@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b3xelqvmh5qqk" path="res://items/scenes/torch_item.gd" id="1_qdcfb"]
 [ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="2_8yb67"]
-[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://items/behaviors/use_behavior.gd" id="3_3e77o"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="3_3e77o"]
 [ext_resource type="ArrayMesh" uid="uid://by8i4uhvelq1" path="res://items/meshes/torch_Cylinder.res" id="3_f1bb0"]
-[ext_resource type="Script" uid="uid://doemn4d1gauw2" path="res://items/behaviors/toggle_behavior.gd" id="4_f1bb0"]
+[ext_resource type="Script" uid="uid://doemn4d1gauw2" path="res://interaction/behaviors/toggle_behavior.gd" id="4_f1bb0"]
 
 [sub_resource type="Resource" id="Resource_mg4bt"]
 script = ExtResource("4_f1bb0")

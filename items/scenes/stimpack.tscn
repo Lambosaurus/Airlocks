@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://7yde2kyr0t8l" path="res://items/scenes/item.gd" id="1_86otb"]
 [ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="2_d6di2"]
-[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://items/behaviors/use_behavior.gd" id="3_mblb8"]
-[ext_resource type="Script" uid="uid://bv0g27mxqbp2b" path="res://items/interactions/heal.gd" id="4_xrjn3"]
-[ext_resource type="Script" uid="uid://b568skebqoyfp" path="res://items/behaviors/self_behavior.gd" id="5_4ur33"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="3_mblb8"]
+[ext_resource type="Script" uid="uid://bv0g27mxqbp2b" path="res://interaction/heal.gd" id="4_xrjn3"]
+[ext_resource type="Script" uid="uid://b568skebqoyfp" path="res://interaction/behaviors/self_behavior.gd" id="5_4ur33"]
 
 [sub_resource type="Resource" id="Resource_0tma2"]
 script = ExtResource("4_xrjn3")

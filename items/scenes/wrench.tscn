@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://7yde2kyr0t8l" path="res://items/scenes/item.gd" id="1_rysge"]
 [ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="2_0cprv"]
 [ext_resource type="ArrayMesh" uid="uid://dlrhwww7bqjil" path="res://items/meshes/wrench_Cylinder.res" id="2_m5ng2"]
-[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://items/behaviors/use_behavior.gd" id="3_qmek2"]
-[ext_resource type="Script" uid="uid://bk0vxwmqx5776" path="res://items/interactions/wrench.gd" id="4_cx2x6"]
-[ext_resource type="Script" uid="uid://bwl6ai2055wxy" path="res://items/behaviors/melee_behavior.gd" id="5_dtih1"]
-[ext_resource type="Script" uid="uid://bbpqcd7flo0c6" path="res://items/interactions/strike.gd" id="6_wv78h"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="3_qmek2"]
+[ext_resource type="Script" uid="uid://bk0vxwmqx5776" path="res://interaction/wrench.gd" id="4_cx2x6"]
+[ext_resource type="Script" uid="uid://bwl6ai2055wxy" path="res://interaction/behaviors/melee_behavior.gd" id="5_dtih1"]
+[ext_resource type="Script" uid="uid://bbpqcd7flo0c6" path="res://interaction/strike.gd" id="6_wv78h"]
 
 [sub_resource type="Resource" id="Resource_p5psq"]
 script = ExtResource("4_cx2x6")

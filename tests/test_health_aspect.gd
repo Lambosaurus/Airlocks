@@ -1,6 +1,6 @@
 extends TestCase
 
-const HealthAspectScript := preload("res://actors/health_aspect.gd")
+const HealthAspectScript := preload("res://interaction/aspects/health_aspect.gd")
 
 func _make(max_hp: float) -> HealthAspect:
 	var h: HealthAspect = HealthAspectScript.new()
