@@ -30,8 +30,8 @@ var _item_type: ItemType # private item variable to detach resource name sync
 		if value:
 			set_collision_layer_value(9, false)
 			# Held items are never outlined. Clear the highlight here so it runs on
-			# every peer: the pointer's own remove_outline is guarded on layer 9,
-			# which we just cleared, so it can no longer do it.
+			# every peer: the pointer resolves outlines locally on the holder, so a
+			# remote peer needs this to drop a highlight the item had when grabbed.
 			if mesh: mesh.set_layer_mask_value(12, false)
 		else:
 			set_collision_layer_value(9, true)

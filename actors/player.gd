@@ -1,5 +1,5 @@
 class_name Player
-extends CharacterBody3D
+extends Actor
 
 @export var speed = 10.0
 @export var jump_strength = 10
@@ -20,10 +20,8 @@ const INPUT_MAP: Dictionary[String, Vector3] = {
 @onready var current_camera:
 	get(): return get_viewport().get_camera_3d()
 
-@export var strength = 1.0
-@export var gravity = 1
-
 @onready var pointer = $Head/Pointer
+@onready var action_tooltip = $ActionTooltip
 @onready var facing:
 	get():
 		return pointer.current_global_direction
@@ -58,6 +56,21 @@ func _process(_delta):
 		handle_light_toggle()
 		handle_input()
 		sync_outline_viewport()
+		_update_aim_feedback()
+
+# Resolve the primary hand's action against the aimed target and feed the result
+# to the outline and tooltip. One query, three consumers (see design doc).
+func _update_aim_feedback() -> void:
+	var hand: Slot = $BodySlots/RightHand
+	var target: PhysicsBody3D = pointer.get_valid_collider()
+	var action := resolve_verb(_current_verb(), _build_context(hand, target))
+	# Outline only when there is a physical target (self/toggle actions have none).
+	pointer.set_outline(target if action and target else null)
+	if action_tooltip:
+		if action:
+			action_tooltip.show_action(action.label, target, pointer.current_point)
+		else:
+			action_tooltip.hide_action()
 
 func _physics_process(_delta):
 	if is_multiplayer_authority():
@@ -66,11 +79,11 @@ func _physics_process(_delta):
 
 func handle_input():
 	if Input.is_action_just_pressed("action_primary"):
-		var item := pointer.current_collider as Item
+		var item: PhysicsBody3D = pointer.get_valid_collider()
 		activate_hand($BodySlots/RightHand, item)
 
 	if Input.is_action_just_pressed("action_secondary"):
-		var item := pointer.current_collider as Item
+		var item: PhysicsBody3D = pointer.get_valid_collider()
 		activate_hand($BodySlots/LeftHand, item)
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -87,22 +100,45 @@ func handle_input():
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func activate_hand(hand: Slot, target: Item):
-	var animation = hand_animation_map[hand]
-	if Input.is_action_pressed("throw"):
-		if hand.assigned:
-			$AnimationPlayer.play(animation)
-			return NetworkService.server_action(self, throw, hand)
-	if target and target is Item:
-		NetworkService.server_action(self, grab, hand, target)
-	elif hand.assigned:
-		hand.assigned.toggle_activate.rpc_id(1)
+func activate_hand(hand: Slot, target: PhysicsBody3D) -> void:
+	# Throw stays a dedicated gesture, independent of the interaction system.
+	if Input.is_action_pressed("throw") and hand.assigned:
+		$AnimationPlayer.play(hand_animation_map[hand])
+		NetworkService.server_action(self, throw, hand)
+		return
+	var verb := _current_verb()
+	var ctx := _build_context(hand, target)
+	if resolve_verb(verb, ctx) == null:
+		return  # no action available in this context
+	NetworkService.server_action(self, perform_use, hand, target, ctx.aim_point, verb)
 
-func grab(hand: Slot, item: Item):
-	if item.held: return
-	if hand.is_assigned():
-		drop(hand)
-	hand.add_to_slot(item)
+# Which verb the current input modifiers select: melee while the modifier is
+# held, otherwise the item's plain use.
+func _current_verb() -> StringName:
+	return &"melee" if Input.is_action_pressed("melee") else &"use"
+
+func _build_context(hand: Slot, target: PhysicsBody3D) -> UseContext:
+	var ctx := UseContext.new()
+	ctx.user = self
+	ctx.hand = hand
+	ctx.implement = hand.assigned
+	ctx.target = target
+	ctx.aim_point = pointer.current_point if pointer.current_point is Vector3 else Vector3.ZERO
+	return ctx
+
+# Server-side: re-resolve authoritatively and apply the effect.
+func perform_use(hand: Slot, target: PhysicsBody3D, aim_point: Vector3, verb: StringName) -> void:
+	if not multiplayer.is_server():
+		return
+	var ctx := UseContext.new()
+	ctx.user = self
+	ctx.hand = hand
+	ctx.implement = hand.assigned
+	ctx.target = target
+	ctx.aim_point = aim_point
+	var action := resolve_verb(verb, ctx)
+	if action:
+		action.execute()
 
 func drop(hand: Slot):
 	var item = hand.assigned
@@ -126,6 +162,7 @@ func get_motion_input():
 
 
 func process_movement():
+	apply_gravity()
 	if is_on_floor():
 		var movement_direction = get_motion_input()
 		if movement_direction != Vector3.ZERO:
@@ -134,8 +171,6 @@ func process_movement():
 		else:
 			velocity.x = move_toward(velocity.x, 0, 3)
 			velocity.z = move_toward(velocity.z, 0, 3)
-	else:
-		velocity += Vector3.DOWN * gravity
 
 func handle_light_toggle():
 	if Input.is_action_just_pressed("light_toggle"):
@@ -152,6 +187,7 @@ func _enter_tree():
 	set_multiplayer_authority(id)
 
 func _ready() -> void:
+	super()
 	if is_multiplayer_authority():
 		# Lock and hide the mouse cursor for first-person style
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -160,6 +196,7 @@ func _ready() -> void:
 		# Remove player specific viewports
 		outline_viewport.queue_free()
 		$Outline.queue_free()
+		$ActionTooltip.queue_free()
 
 func _input(event: InputEvent) -> void:
 	if not is_multiplayer_authority(): return
@@ -172,4 +209,3 @@ func _input(event: InputEvent) -> void:
 		current_camera.rotate_x(-event.relative.y * camera_mouse_sensitivity)
 		current_camera.rotation.x = clamp(current_camera.rotation.x, camera_min_pitch, camera_max_pitch)
 		$BodySlots.rotation = current_camera.rotation
-

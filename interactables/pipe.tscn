@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cm78cbtqi3ve4"]
+
+[ext_resource type="Script" uid="uid://bhw3mo1ijb3ja" path="res://interactables/pipe.gd" id="1_qpr7j"]
+[ext_resource type="Script" uid="uid://bvaly4ohhts8i" path="res://interaction/interactable.gd" id="2_intbl"]
+[ext_resource type="Script" uid="uid://btek5s0c6yjab" path="res://interaction/aspects/aspect.gd" id="3_aspct"]
+[ext_resource type="Script" uid="uid://br8ioqutq13sh" path="res://interaction/aspects/wrench_aspect.gd" id="4_wrnch"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l657f"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qpr7j"]
+height = 0.5
+radius = 0.1
+
+[sub_resource type="Resource" id="Resource_wrnch"]
+script = ExtResource("4_wrnch")
+metadata/_custom_type_script = "uid://br8ioqutq13sh"
+
+[node name="Pipe" type="StaticBody3D" unique_id=1452681158 node_paths=PackedStringArray("mesh")]
+collision_layer = 256
+script = ExtResource("1_qpr7j")
+mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=981226243]
+mesh = SubResource("CylinderMesh_l657f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1626100501]
+shape = SubResource("CylinderShape3D_qpr7j")
+
+[node name="Interactable" type="Node" parent="." unique_id=332758962]
+script = ExtResource("2_intbl")
+aspects = Array[ExtResource("3_aspct")]([SubResource("Resource_wrnch")])
+metadata/_custom_type_script = "uid://bvaly4ohhts8i"

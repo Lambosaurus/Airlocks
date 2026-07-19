@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cghqxnsc0gkcm"]
+
+[ext_resource type="Script" uid="uid://bnsldak37302q" path="res://actors/enemy.gd" id="1_ho334"]
+[ext_resource type="Script" uid="uid://dbdm3ebb7hffr" path="res://actors/actor_type.gd" id="2_8yred"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="2_34jws"]
+[ext_resource type="Script" uid="uid://bvaly4ohhts8i" path="res://interaction/interactable.gd" id="3_intbl"]
+[ext_resource type="Script" uid="uid://btek5s0c6yjab" path="res://interaction/aspects/aspect.gd" id="4_aspct"]
+[ext_resource type="Script" uid="uid://beuggurw50cmc" path="res://interaction/aspects/health_aspect.gd" id="5_hlth"]
+
+[sub_resource type="Resource" id="Resource_c6xed"]
+script = ExtResource("2_8yred")
+metadata/_custom_type_script = "uid://dbdm3ebb7hffr"
+
+[sub_resource type="BoxMesh" id="BoxMesh_l657f"]
+size = Vector3(0.5, 1.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ho334"]
+size = Vector3(0.5, 1.5, 0.5)
+
+[sub_resource type="Resource" id="Resource_health"]
+resource_local_to_scene = true
+script = ExtResource("5_hlth")
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1317065216 node_paths=PackedStringArray("mesh")]
+collision_layer = 257
+script = ExtResource("1_ho334")
+mesh = NodePath("MeshInstance3D")
+actor_type = SubResource("Resource_c6xed")
+metadata/_custom_type_script = "uid://ceqa81tus5p8g"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=392738466]
+mesh = SubResource("BoxMesh_l657f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1085688420]
+shape = SubResource("BoxShape3D_ho334")
+
+[node name="Interactable" type="Node" parent="." unique_id=1085688421]
+script = ExtResource("3_intbl")
+aspects = Array[ExtResource("4_aspct")]([SubResource("Resource_health")])

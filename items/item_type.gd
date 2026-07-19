@@ -9,6 +9,11 @@ extends Resource
 @export_group("Shape")
 @export var shape: Shape3D
 
+@export_group("Behavior")
+## Behaviors keyed by verb (&"use", &"melee", ...). A key here overrides the
+## actor's default for that verb; unlisted verbs fall through to the actor default.
+@export var use_behaviors: Dictionary[StringName, UseBehavior] = {}
+
 func initialize(item: Item):
 	if mesh:
 		var mesh_instance = build_mesh_instance()
@@ -41,9 +46,6 @@ func build_collision_shape():
 func build_mesh_instance():
 	var item_mesh := MeshInstance3D.new()
 	item_mesh.mesh = mesh
-	
+
 	return item_mesh
-	
-func activate():
-	pass
-	
+

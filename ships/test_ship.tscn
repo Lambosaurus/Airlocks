@@ -9,11 +9,41 @@
 
 [node name="FloorTile1" parent="." unique_id=306922748 instance=ExtResource("1_jf0qw")]
 
+[node name="FloorTile3" parent="." unique_id=1566211079 instance=ExtResource("1_jf0qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="FloorTile4" parent="." unique_id=1815515611 instance=ExtResource("1_jf0qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+
+[node name="FloorTile5" parent="." unique_id=507206263 instance=ExtResource("1_jf0qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="FloorTile6" parent="." unique_id=1750798747 instance=ExtResource("1_jf0qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="FloorTile7" parent="." unique_id=1916604326 instance=ExtResource("1_jf0qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
+
+[node name="FloorTile8" parent="." unique_id=6916374 instance=ExtResource("1_jf0qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="FloorTile9" parent="." unique_id=1754928085 instance=ExtResource("1_jf0qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -2)
+
 [node name="FloorTile2" parent="." unique_id=1487250552 instance=ExtResource("1_jf0qw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 
 [node name="WallTile2" parent="." unique_id=484824102 instance=ExtResource("2_cnorv")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="WallTile13" parent="." unique_id=1862817678 instance=ExtResource("2_cnorv")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="WallTile14" parent="." unique_id=904468677 instance=ExtResource("2_cnorv")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4, 0, 2)
+
+[node name="WallTile15" parent="." unique_id=1479466075 instance=ExtResource("2_cnorv")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2, 0, 2)
 
 [node name="WallTile3" parent="." unique_id=2096480976 instance=ExtResource("2_cnorv")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, 2)
@@ -21,16 +51,58 @@ transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0
 [node name="WallTile4" parent="." unique_id=1734454267 instance=ExtResource("2_cnorv")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, 0)
 
+[node name="WallTile10" parent="." unique_id=759625518 instance=ExtResource("2_cnorv")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -4, 0, 0)
+
+[node name="WallTile11" parent="." unique_id=610961627 instance=ExtResource("2_cnorv")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -4, 0, -2)
+
+[node name="WallTile12" parent="." unique_id=1734112228 instance=ExtResource("2_cnorv")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -4, 0, 2)
+
 [node name="WallTile5" parent="." unique_id=1921634358 instance=ExtResource("2_cnorv")]
-transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0, 0)
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0, -2)
+
+[node name="WallTile8" parent="." unique_id=476408665 instance=ExtResource("2_cnorv")]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, -2, 0, -2)
+
+[node name="WallTile9" parent="." unique_id=1011689377 instance=ExtResource("2_cnorv")]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, -4, 0, -2)
 
 [node name="WallTile6" parent="." unique_id=421484692 instance=ExtResource("2_cnorv")]
 transform = Transform3D(-2.1855695e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855695e-07, 0, 0, 0)
 
+[node name="WallTile7" parent="." unique_id=298731250 instance=ExtResource("2_cnorv")]
+transform = Transform3D(-2.1855695e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855695e-07, 0, 0, -2)
+
 [node name="CeilingTile1" parent="." unique_id=1831216979 instance=ExtResource("3_q3fsv")]
+
+[node name="CeilingTile3" parent="." unique_id=246185154 instance=ExtResource("3_q3fsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
 [node name="CeilingTile2" parent="." unique_id=1840594985 instance=ExtResource("3_q3fsv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 
+[node name="CeilingTile4" parent="." unique_id=1531887308 instance=ExtResource("3_q3fsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
+
+[node name="CeilingTile5" parent="." unique_id=449834418 instance=ExtResource("3_q3fsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="CeilingTile6" parent="." unique_id=1123570682 instance=ExtResource("3_q3fsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="CeilingTile7" parent="." unique_id=1060454700 instance=ExtResource("3_q3fsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="CeilingTile8" parent="." unique_id=164221280 instance=ExtResource("3_q3fsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -2)
+
+[node name="CeilingTile9" parent="." unique_id=926138661 instance=ExtResource("3_q3fsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+
 [node name="DoorTile" parent="." unique_id=1213412037 instance=ExtResource("4_343ui")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 2)
+
+[node name="DoorTile2" parent="." unique_id=1953421746 instance=ExtResource("4_343ui")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2)

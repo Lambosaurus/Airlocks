@@ -1,8 +1,17 @@
 [gd_resource type="Resource" script_class="ItemType" format=3 uid="uid://ck8xvv14t2c5u"]
 
 [ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="1_cstfa"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="2_m8l1p"]
+[ext_resource type="Script" uid="uid://doemn4d1gauw2" path="res://interaction/behaviors/toggle_behavior.gd" id="3_2efnv"]
+
+[sub_resource type="Resource" id="Resource_l657f"]
+script = ExtResource("3_2efnv")
+metadata/_custom_type_script = "uid://doemn4d1gauw2"
 
 [resource]
 script = ExtResource("1_cstfa")
 mass = 0.2
+use_behaviors = Dictionary[StringName, ExtResource("2_m8l1p")]({
+&"use": SubResource("Resource_l657f")
+})
 metadata/_custom_type_script = "uid://ct72gq2jagynw"

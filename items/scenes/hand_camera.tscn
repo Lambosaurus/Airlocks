@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://dvb80nrm6ndyh" path="res://devices/video_device.gd" id="2_k0n5c"]
 [ext_resource type="ArrayMesh" uid="uid://cpn64dqwljurm" path="res://devices/meshes/camera_Cylinder.res" id="2_lmp3j"]
 [ext_resource type="Script" uid="uid://bolpnnfgxy16k" path="res://items/device_item.gd" id="3_s4cxh"]
-[ext_resource type="Script" path="res://devices/display_feed.gd" id="4_disp"]
+[ext_resource type="Script" uid="uid://bau3ecgflptn" path="res://devices/display_feed.gd" id="4_disp"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="4_f0x2e"]
 
 [sub_resource type="Resource" id="Resource_75xne"]
 resource_local_to_scene = true
@@ -15,6 +16,7 @@ metadata/_custom_type_script = "uid://dvb80nrm6ndyh"
 resource_local_to_scene = true
 script = ExtResource("3_s4cxh")
 device = SubResource("Resource_75xne")
+mass = 0.2
 metadata/_custom_type_script = "uid://bolpnnfgxy16k"
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_k0n5c"]

@@ -2,11 +2,38 @@
 
 [ext_resource type="Script" uid="uid://7yde2kyr0t8l" path="res://items/scenes/item.gd" id="1_rysge"]
 [ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="2_0cprv"]
-[ext_resource type="ArrayMesh" uid="uid://wq3hj1t3vegb" path="res://items/meshes/wrench_Cylinder.res" id="2_m5ng2"]
+[ext_resource type="ArrayMesh" uid="uid://dlrhwww7bqjil" path="res://items/meshes/wrench_Cylinder.res" id="2_m5ng2"]
+[ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="3_qmek2"]
+[ext_resource type="Script" uid="uid://bk0vxwmqx5776" path="res://interaction/wrench.gd" id="4_cx2x6"]
+[ext_resource type="Script" uid="uid://bwl6ai2055wxy" path="res://interaction/behaviors/melee_behavior.gd" id="5_dtih1"]
+[ext_resource type="Script" uid="uid://bbpqcd7flo0c6" path="res://interaction/strike.gd" id="6_wv78h"]
+
+[sub_resource type="Resource" id="Resource_p5psq"]
+script = ExtResource("4_cx2x6")
+metadata/_custom_type_script = "uid://bk0vxwmqx5776"
+
+[sub_resource type="Resource" id="Resource_364yt"]
+script = ExtResource("5_dtih1")
+interaction = SubResource("Resource_p5psq")
+metadata/_custom_type_script = "uid://bwl6ai2055wxy"
+
+[sub_resource type="Resource" id="Resource_kkqea"]
+script = ExtResource("6_wv78h")
+damage = 8.0
+metadata/_custom_type_script = "uid://bbpqcd7flo0c6"
+
+[sub_resource type="Resource" id="Resource_hkcph"]
+script = ExtResource("5_dtih1")
+interaction = SubResource("Resource_kkqea")
+metadata/_custom_type_script = "uid://bwl6ai2055wxy"
 
 [sub_resource type="Resource" id="Resource_cx2x6"]
 script = ExtResource("2_0cprv")
 mass = 1.0
+use_behaviors = Dictionary[StringName, ExtResource("3_qmek2")]({
+&"melee": SubResource("Resource_hkcph"),
+&"use": SubResource("Resource_364yt")
+})
 metadata/_custom_type_script = "uid://ct72gq2jagynw"
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0cprv"]

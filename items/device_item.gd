@@ -14,6 +14,3 @@ func initialize(item: Item):
 	if device:
 		device.network = network if network else GLOBAL_NETWORK
 	return item
-
-func activate():
-	pass
