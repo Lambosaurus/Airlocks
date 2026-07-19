@@ -2,8 +2,34 @@
 
 [ext_resource type="Script" uid="uid://ct72gq2jagynw" path="res://items/item_type.gd" id="1_eq214"]
 [ext_resource type="Script" uid="uid://ctfec6jmio0rl" path="res://interaction/behaviors/use_behavior.gd" id="2_c16hx"]
+[ext_resource type="Script" uid="uid://bbpqcd7flo0c6" path="res://interaction/strike.gd" id="3_r1eov"]
+[ext_resource type="Script" uid="uid://bwl6ai2055wxy" path="res://interaction/behaviors/melee_behavior.gd" id="4_6r35e"]
+[ext_resource type="Script" uid="uid://bk0vxwmqx5776" path="res://interaction/wrench.gd" id="5_jnaw2"]
+
+[sub_resource type="Resource" id="Resource_vapsy"]
+script = ExtResource("5_jnaw2")
+metadata/_custom_type_script = "uid://bk0vxwmqx5776"
+
+[sub_resource type="Resource" id="Resource_q0sk7"]
+script = ExtResource("4_6r35e")
+interaction = SubResource("Resource_vapsy")
+metadata/_custom_type_script = "uid://bwl6ai2055wxy"
+
+[sub_resource type="Resource" id="Resource_3fy3a"]
+script = ExtResource("3_r1eov")
+damage = 2.0
+metadata/_custom_type_script = "uid://bbpqcd7flo0c6"
+
+[sub_resource type="Resource" id="Resource_c16hx"]
+script = ExtResource("4_6r35e")
+interaction = SubResource("Resource_3fy3a")
+metadata/_custom_type_script = "uid://bwl6ai2055wxy"
 
 [resource]
 script = ExtResource("1_eq214")
 mass = 1.0
+use_behaviors = Dictionary[StringName, ExtResource("2_c16hx")]({
+&"melee": SubResource("Resource_c16hx"),
+&"use": SubResource("Resource_q0sk7")
+})
 metadata/_custom_type_script = "uid://ct72gq2jagynw"
