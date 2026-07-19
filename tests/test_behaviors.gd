@@ -119,7 +119,7 @@ func test_grab_resolves_for_free_item() -> void:
 	eq(a.label, "Grab", "grab label")
 	item.free(); hand.free()
 
-func test_grab_null_when_hand_occupied() -> void:
+func test_grab_swaps_when_hand_occupied() -> void:
 	var b: GrabBehavior = GrabScript.new()
 	var item = ItemScript.new()
 	var held = ItemScript.new()
@@ -128,7 +128,9 @@ func test_grab_null_when_hand_occupied() -> void:
 	var ctx := UseContext.new()
 	ctx.target = item
 	ctx.hand = hand
-	check(b.resolve(ctx) == null, "grab is null when the hand already holds something")
+	var a := b.resolve(ctx)
+	check(a != null, "grab resolves (as a swap) when the hand already holds something")
+	eq(a.label, "Swap", "occupied hand labels the action Swap")
 	item.free(); held.free(); hand.free()
 
 func test_strength_melee_scales_damage() -> void:
