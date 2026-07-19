@@ -12,11 +12,11 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_l657f"]
 radius = 0.4
-height = 1.73
+height = 1.6
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l657f"]
 radius = 0.4
-height = 1.73
+height = 1.6
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_cp522"]
 properties/0/path = NodePath(".:position")
@@ -178,6 +178,7 @@ script = ExtResource("1_niuxy")
 actor_type = ExtResource("2_33vod")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=516017047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020940304, 0.0029082298, 0.0005456209)
 mesh = SubResource("CapsuleMesh_l657f")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=699210831]

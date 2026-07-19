@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://btut45avcdj46"]
+
+[ext_resource type="ArrayMesh" uid="uid://fm3x8r3uh1i4" path="res://statics/meshes/wall.res" id="1_pdip2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4wa3o"]
+size = Vector3(2, 2.5, 0.100000024)
+
+[node name="WallTile" type="StaticBody3D" unique_id=306922748]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1091164278]
+mesh = ExtResource("1_pdip2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=897613637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.95)
+shape = SubResource("BoxShape3D_4wa3o")

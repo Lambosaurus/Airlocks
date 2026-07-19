@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://dvb80nrm6ndyh" path="res://devices/video_device.gd" id="14_n3o0a"]
 [ext_resource type="PackedScene" uid="uid://cghqxnsc0gkcm" path="res://actors/enemy.tscn" id="14_s758e"]
 [ext_resource type="PackedScene" uid="uid://cm78cbtqi3ve4" path="res://interactables/pipe.tscn" id="16_piupu"]
+[ext_resource type="PackedScene" uid="uid://bydlwu8u2dvyb" path="res://ships/test_ship.tscn" id="15_5xyti"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_s758e"]
 properties/0/path = NodePath("NetworkedDisplayUnit:current_device_identifier")
@@ -106,7 +107,7 @@ environment = SubResource("Environment_l657f")
 camera_attributes = SubResource("CameraAttributesPractical_pjrb6")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1334726914]
-transform = Transform3D(607.6481, 0, 0, 0, 607.6481, 0, 0, 0, 607.6481, 0, 0, 0)
+transform = Transform3D(607.6481, 0, 0, 0, 607.6481, 0, 0, 0, 607.6481, -0.018564224, -0.020100594, -0.022429168)
 mesh = SubResource("PlaneMesh_l657f")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=1384033959]
@@ -221,3 +222,6 @@ device = SubResource("Resource_73k8k")
 
 [node name="NetworkedDisplayUnit" parent="." unique_id=2140442901 instance=ExtResource("13_73k8k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 5.5)
+
+[node name="TestShip" parent="." unique_id=1699769648 instance=ExtResource("15_5xyti")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)

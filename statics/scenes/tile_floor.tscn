@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dayatfjgw65se"]
+
+[ext_resource type="ArrayMesh" uid="uid://c3wuuq6htv6cs" path="res://statics/meshes/floor.res" id="1_848dj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_848dj"]
+size = Vector3(2, 0.1, 2)
+
+[node name="FloorTile" type="StaticBody3D" unique_id=306922748]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1091164278]
+mesh = ExtResource("1_848dj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1950508407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("BoxShape3D_848dj")

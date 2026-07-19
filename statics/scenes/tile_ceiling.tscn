@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bc8wtgy3tejry"]
+
+[ext_resource type="ArrayMesh" uid="uid://c1ylwltbdos3r" path="res://statics/meshes/ceiling.res" id="1_7gota"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7gota"]
+size = Vector3(2, 0.099999905, 2)
+
+[node name="CeilingTile" type="StaticBody3D" unique_id=306922748]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1091164278]
+mesh = ExtResource("1_7gota")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=269616678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+shape = SubResource("BoxShape3D_7gota")
