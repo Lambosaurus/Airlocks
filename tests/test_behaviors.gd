@@ -10,6 +10,19 @@ const ItemScript := preload("res://items/scenes/item.gd")
 const SlotScript := preload("res://items/slots/slot.gd")
 const InteractableScript := preload("res://interactables/interactable.gd")
 const HealthAspectScript := preload("res://actors/health_aspect.gd")
+const SequenceScript := preload("res://items/behaviors/sequence_behavior.gd")
+const ItemTypeScript := preload("res://items/item_type.gd")
+const ActorTypeScript := preload("res://actors/actor_type.gd")
+
+# Stub behaviors for composition/fallback tests.
+class NullBehavior extends UseBehavior:
+	func resolve(_ctx: UseContext) -> Action:
+		return null
+
+class FixedBehavior extends UseBehavior:
+	var lbl: String = "fixed"
+	func resolve(_ctx: UseContext) -> Action:
+		return Action.new(lbl, func() -> void: pass)
 
 # A body Node made damageable by an Interactable child carrying a HealthAspect.
 # Not added to a SceneTree, so index the aspects manually (no _ready fires).
@@ -159,3 +172,60 @@ func test_ranged_resolves_without_target() -> void:
 	var a := b.resolve(UseContext.new())
 	check(a != null, "ranged resolves regardless of target")
 	eq(a.label, "Fire", "ranged names its own action")
+
+func test_sequence_returns_first_resolvable() -> void:
+	var seq: SequenceBehavior = SequenceScript.new()
+	var second := FixedBehavior.new(); second.lbl = "second"
+	seq.behaviors = [NullBehavior.new(), second] as Array[UseBehavior]
+	var a := seq.resolve(UseContext.new())
+	check(a != null, "sequence resolves when a later behavior can act")
+	eq(a.label, "second", "sequence returns the first non-null action")
+
+func test_sequence_null_when_none_resolve() -> void:
+	var seq: SequenceBehavior = SequenceScript.new()
+	seq.behaviors = [NullBehavior.new(), NullBehavior.new()] as Array[UseBehavior]
+	check(seq.resolve(UseContext.new()) == null, "sequence null when nothing resolves")
+
+func test_sequence_skips_null_entries() -> void:
+	var seq: SequenceBehavior = SequenceScript.new()
+	var b := FixedBehavior.new(); b.lbl = "x"
+	seq.behaviors = [null, b] as Array[UseBehavior]
+	eq(seq.resolve(UseContext.new()).label, "x", "null entries are skipped")
+
+func _actor_with_default(verb: StringName, behavior: UseBehavior) -> Actor:
+	var user: Actor = ActorScript.new()
+	var at: ActorType = ActorTypeScript.new()
+	at.default_behaviors = {verb: behavior} as Dictionary[StringName, UseBehavior]
+	user.actor_type = at
+	return user
+
+func _item_with_use(behavior: UseBehavior) -> Item:
+	var item: Item = ItemScript.new()
+	var it: ItemType = ItemTypeScript.new()
+	it.use_behaviors = {&"use": behavior} as Dictionary[StringName, UseBehavior]
+	item.item_type = it
+	return item
+
+func test_resolve_verb_uses_actor_default_bare_hand() -> void:
+	var d := FixedBehavior.new(); d.lbl = "actor"
+	var user := _actor_with_default(&"use", d)
+	var ctx := UseContext.new(); ctx.user = user; ctx.implement = null
+	eq(user.resolve_verb(&"use", ctx).label, "actor", "bare hand uses actor default")
+	user.free()
+
+func test_resolve_verb_prefers_item_over_actor() -> void:
+	var d := FixedBehavior.new(); d.lbl = "actor"
+	var user := _actor_with_default(&"use", d)
+	var item_b := FixedBehavior.new(); item_b.lbl = "item"
+	var item := _item_with_use(item_b)
+	var ctx := UseContext.new(); ctx.user = user; ctx.implement = item
+	eq(user.resolve_verb(&"use", ctx).label, "item", "held item's behavior wins over actor default")
+	item.free(); user.free()
+
+func test_resolve_verb_falls_back_when_item_cannot_act() -> void:
+	var d := FixedBehavior.new(); d.lbl = "actor"
+	var user := _actor_with_default(&"use", d)
+	var item := _item_with_use(NullBehavior.new())
+	var ctx := UseContext.new(); ctx.user = user; ctx.implement = item
+	eq(user.resolve_verb(&"use", ctx).label, "actor", "falls back to actor default when item can't act")
+	item.free(); user.free()

@@ -50,17 +50,29 @@ func init_position_sync() -> void:
 	add_child(sync)
 	sync.set_multiplayer_authority(1)
 
-# Resolve the behavior for verb `key` given the item held in the acting hand
-# (item may be null for a bare hand): the item's override, else the actor default.
-func behavior_for(key: StringName, item: Item) -> UseBehavior:
+# Resolve verb `key` into the first available Action, trying the held item's
+# behavior for that verb first, then the actor's default — each of which may be a
+# SequenceBehavior offering several candidates. Side-effect-free (preview + exec).
+func resolve_verb(key: StringName, ctx: UseContext) -> Action:
+	for behavior: UseBehavior in _verb_candidates(key, ctx.implement as Item):
+		var action := behavior.resolve(ctx)
+		if action:
+			return action
+	return null
+
+# Candidate behaviors for verb `key`, in priority order: the held item's override
+# (if any) then the actor's default (if any).
+func _verb_candidates(key: StringName, item: Item) -> Array[UseBehavior]:
+	var list: Array[UseBehavior] = []
 	if item and item.item_type:
 		var b: UseBehavior = item.item_type.use_behaviors.get(key)
 		if b:
-			return b
+			list.append(b)
 	if actor_type:
 		var d: UseBehavior = actor_type.default_behaviors.get(key)
-		return d
-	return null
+		if d:
+			list.append(d)
+	return list
 
 # Overridden by subclasses (e.g. Enemy). Runs on the server when HP hits zero.
 func _on_died() -> void:

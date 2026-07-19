@@ -63,10 +63,7 @@ func _process(_delta):
 func _update_aim_feedback() -> void:
 	var hand: Slot = $BodySlots/RightHand
 	var target: PhysicsBody3D = pointer.get_valid_collider()
-	var behavior := behavior_for(_current_verb(), hand.assigned)
-	var action: Action = null
-	if behavior:
-		action = behavior.resolve(_build_context(hand, target))
+	var action := resolve_verb(_current_verb(), _build_context(hand, target))
 	# Outline only when there is a physical target (self/toggle actions have none).
 	pointer.set_outline(target if action and target else null)
 	if action_tooltip:
@@ -110,11 +107,8 @@ func activate_hand(hand: Slot, target: PhysicsBody3D) -> void:
 		NetworkService.server_action(self, throw, hand)
 		return
 	var verb := _current_verb()
-	var behavior := behavior_for(verb, hand.assigned)
-	if not behavior:
-		return
 	var ctx := _build_context(hand, target)
-	if behavior.resolve(ctx) == null:
+	if resolve_verb(verb, ctx) == null:
 		return  # no action available in this context
 	NetworkService.server_action(self, perform_use, hand, target, ctx.aim_point, verb)
 
@@ -136,16 +130,13 @@ func _build_context(hand: Slot, target: PhysicsBody3D) -> UseContext:
 func perform_use(hand: Slot, target: PhysicsBody3D, aim_point: Vector3, verb: StringName) -> void:
 	if not multiplayer.is_server():
 		return
-	var behavior := behavior_for(verb, hand.assigned)
-	if not behavior:
-		return
 	var ctx := UseContext.new()
 	ctx.user = self
 	ctx.hand = hand
 	ctx.implement = hand.assigned
 	ctx.target = target
 	ctx.aim_point = aim_point
-	var action := behavior.resolve(ctx)
+	var action := resolve_verb(verb, ctx)
 	if action:
 		action.execute()
 

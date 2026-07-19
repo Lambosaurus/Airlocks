@@ -52,3 +52,15 @@ func test_key_and_labels() -> void:
 func test_sync_paths() -> void:
 	var h := _make(10.0)
 	eq(h.sync_paths(), [&"current"], "health syncs its current value")
+
+func test_setup_defaults_current_from_max() -> void:
+	var h: HealthAspect = HealthAspectScript.new()
+	h.max_health = 7.0
+	h.current = 0.0
+	h.setup(null)
+	eq(h.current, 7.0, "setup fills current from max when left at 0")
+
+func test_setup_keeps_authored_partial_current() -> void:
+	var h := _make(10.0); h.current = 4.0
+	h.setup(null)
+	eq(h.current, 4.0, "setup keeps an authored partial current")

@@ -8,7 +8,9 @@ extends Aspect
 signal died
 
 @export var max_health: float = 10.0
-@export var current: float = 10.0
+## Leave at 0 to start at full health; setup() fills it from max_health. Authored
+## positive values (a partially-damaged spawn) are kept.
+@export var current: float = 0.0
 var _dead: bool = false
 
 func _init() -> void:
@@ -17,6 +19,10 @@ func _init() -> void:
 
 func key() -> StringName:
 	return &"health"
+
+func setup(_host: Node) -> void:
+	if current <= 0.0:
+		current = max_health
 
 func label(interaction: Interaction) -> String:
 	if interaction is Strike:

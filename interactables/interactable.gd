@@ -13,6 +13,9 @@ var _sync: MultiplayerSynchronizer
 
 func _ready() -> void:
 	_index_aspects()
+	var host := get_parent()
+	for a: Aspect in _by_key.values():
+		a.setup(host)
 	_rebuild_sync()
 
 func _index_aspects() -> void:

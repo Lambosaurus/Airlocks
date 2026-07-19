@@ -13,6 +13,12 @@ extends Resource
 func key() -> StringName:
 	return &""
 
+# Called once by the Interactable on ready, with the body node as `host`. Lets an
+# aspect finish initializing per-instance state that can't be authored (a
+# resource has no _ready) — e.g. defaulting current health from max.
+func setup(_host: Node) -> void:
+	pass
+
 # Tooltip label if this aspect handles `interaction`, else "" (not handled).
 func label(_interaction: Interaction) -> String:
 	return ""
