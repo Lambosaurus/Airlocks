@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bydlwu8u2dvyb"]
+
+[ext_resource type="PackedScene" uid="uid://dayatfjgw65se" path="res://statics/scenes/tile_floor.tscn" id="1_jf0qw"]
+[ext_resource type="PackedScene" uid="uid://btut45avcdj46" path="res://statics/scenes/tile_wall.tscn" id="2_cnorv"]
+[ext_resource type="PackedScene" uid="uid://bc8wtgy3tejry" path="res://statics/scenes/tile_ceiling.tscn" id="3_q3fsv"]
+[ext_resource type="PackedScene" uid="uid://cuphd07yb7exu" path="res://statics/scenes/tile_door.tscn" id="4_343ui"]
+
+[node name="TestShip" type="Node3D" unique_id=1699769648]
+
+[node name="FloorTile1" parent="." unique_id=306922748 instance=ExtResource("1_jf0qw")]
+
+[node name="FloorTile2" parent="." unique_id=1487250552 instance=ExtResource("1_jf0qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="WallTile2" parent="." unique_id=484824102 instance=ExtResource("2_cnorv")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="WallTile3" parent="." unique_id=2096480976 instance=ExtResource("2_cnorv")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, 2)
+
+[node name="WallTile4" parent="." unique_id=1734454267 instance=ExtResource("2_cnorv")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, 0)
+
+[node name="WallTile5" parent="." unique_id=1921634358 instance=ExtResource("2_cnorv")]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0, 0)
+
+[node name="WallTile6" parent="." unique_id=421484692 instance=ExtResource("2_cnorv")]
+transform = Transform3D(-2.1855695e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855695e-07, 0, 0, 0)
+
+[node name="CeilingTile1" parent="." unique_id=1831216979 instance=ExtResource("3_q3fsv")]
+
+[node name="CeilingTile2" parent="." unique_id=1840594985 instance=ExtResource("3_q3fsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="DoorTile" parent="." unique_id=1213412037 instance=ExtResource("4_343ui")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 2)
